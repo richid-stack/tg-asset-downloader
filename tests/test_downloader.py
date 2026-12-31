@@ -125,5 +125,37 @@ class TestGitHubReleaseClient(unittest.TestCase):
         self.assertEqual(len(digest), 64)
 
 
+class TestArchivedNames(unittest.TestCase):
+    def test_looks_across_releases_and_ignores_broken_uploads(self) -> None:
+        client = da.GitHubReleaseClient("owner/repo", "tok", session=MagicMock())
+        client.list_releases = MagicMock(return_value=[{"id": 1}, {"id": 2}])
+        client.list_assets = MagicMock(
+            side_effect=[
+                [{"name": "msg1_a.zip", "state": "uploaded"}, {"name": da.MANIFEST_ASSET_NAME}],
+                [{"name": "msg2_b.zip", "state": "starter"}],
+            ]
+        )
+        self.assertEqual(client.archived_names(), {"msg1_a.zip"})
+
+
+class TestSplitting(unittest.TestCase):
+    def test_big_file_splits_and_rejoins(self) -> None:
+        old, da.PART_BYTES = da.PART_BYTES, 4
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                source = Path(td) / "a.bin"
+                source.write_bytes(b"0123456789")
+                names = da.part_names("a.bin", 10)
+                self.assertEqual(names, ["a.bin.part01of03", "a.bin.part02of03", "a.bin.part03of03"])
+                joined = b""
+                for index, name in enumerate(names):
+                    da.write_part(source, Path(td) / name, index)
+                    joined += (Path(td) / name).read_bytes()
+                self.assertEqual(joined, b"0123456789")
+                self.assertEqual(da.part_names("a.bin", 4), ["a.bin"])
+        finally:
+            da.PART_BYTES = old
+
+
 if __name__ == "__main__":
     unittest.main()

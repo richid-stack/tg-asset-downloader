@@ -1,6 +1,6 @@
 # tg-asset-downloader
 
-Public GitHub Actions runner that fetches assets/files from Telegram (via Telethon / MTProto, up to **2 GiB per file**) and uploads them directly into a **GitHub Release** in your private repository:
+Public GitHub Actions runner that fetches assets/files from Telegram (via Telethon / MTProto, splitting files over 1900 MiB) and uploads them directly into a **GitHub Release** in your private repository:
 
 - **Private target repo:** `richid-stack/tg-asset-vault`
 - **Public runner repo:** `richid-stack/tg-asset-downloader`
@@ -23,37 +23,23 @@ Public GitHub Actions runner that fetches assets/files from Telegram (via Teleth
 2. Open **API development tools** and create an app.
 3. Copy your `api_id` and `api_hash`.
 
-### 3. Generate a Telegram Session String (recommended)
-A user `StringSession` lets you download from **Saved Messages**, private channels/groups you're in, and files up to **2 GiB**. Run this **locally on your computer**:
+### 3. Add GitHub Secrets to this repo
+**Settings → Secrets and variables → Actions**: `PRIVATE_REPO_TOKEN`, `TG_API_ID`, `TG_API_HASH`, `TG_PHONE` (with country code), and `TG_2FA_PASSWORD` if you use two-step verification. `TG_SOURCE_CHAT` is optional (default: Saved Messages).
 
-```bash
-pip install telethon
-python scripts/generate_session.py
-```
+The token needs access to both repos, with **Contents**, **Secrets** and **Variables** set to **Read and write**.
 
-*(Alternative: instead of `TG_STRING_SESSION`, you can set `TG_BOT_TOKEN` from `@BotFather` and add the bot to your channel/group. Telethon uses MTProto so bots also support large files.)*
-
-### 4. Add GitHub Secrets to THIS public repo (`richid-stack/tg-asset-downloader`)
-Go to **Settings → Secrets and variables → Actions → New repository secret**:
-
-| Secret | Value |
-| --- | --- |
-| `PRIVATE_REPO_TOKEN` | Fine-grained PAT with `Contents: Read and write` on `tg-asset-vault` |
-| `TG_API_ID` | Integer API ID from `my.telegram.org` |
-| `TG_API_HASH` | API Hash from `my.telegram.org` |
-| `TG_STRING_SESSION` | Output from `scripts/generate_session.py` *(or use `TG_BOT_TOKEN`)* |
-| `TG_SOURCE_CHAT` | `me` (Saved Messages), `@channelusername`, or numeric chat ID like `-1001234567890` |
-
-*(Optional)* Add a **Repository variable** `TARGET_REPO` if you ever change the private target repo from `richid-stack/tg-asset-vault`.
+### 4. Log in
+Run **Actions → Log in to Telegram**. When the code arrives, add a repository variable `TG_LOGIN_CODE` containing it. The workflow saves the session secret and deletes the variable.
 
 ## Usage
 
 1. Open the **Actions** tab → **Sync Telegram Assets** → **Run workflow**.
 2. Start with **`dry_run: true`** to verify authentication and see how many items match.
 3. Run again with **`dry_run: false`** to upload assets into the private repo's Release (default tag: `tg-assets-YYYY-MM`).
-4. Reruns automatically skip assets already present in that release.
+4. Reruns automatically skip assets already present in any release.
+5. A scheduled run scans the whole chat every day at 02:00 UTC and fetches only new files.
 
 ### Notes & Limits
-- **2 GiB per file:** GitHub Releases caps each individual release asset at 2 GiB; larger files are skipped.
+- **Big files:** anything over 1900 MiB is uploaded as `name.part01of02`, `name.part02of02`. Download all parts and run `cat name.part* > name` (Windows: `copy /b name.part01of02+name.part02of02 name`).
 - **No git bloat:** Files are streamed to `$RUNNER_TEMP`, uploaded one at a time, and immediately deleted. Nothing is committed to git.
 - **Manifest:** A `manifest.json` file mapping each `msg<id>_...` release asset back to its original filename, date, size, and SHA-256 hash is maintained inside the private release itself.
