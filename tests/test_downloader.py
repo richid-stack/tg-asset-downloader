@@ -1,0 +1,129 @@
+"""Unit tests for scripts/download_assets.py."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+SCRIPT_DIR = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+
+import download_assets as da  # noqa: E402
+
+
+class TestSanitizeAndParsing(unittest.TestCase):
+    def test_sanitize_preserves_extension_and_prefixes_msg_id(self) -> None:
+        result = da.sanitize_asset_name(42, "My Report (Final) v2.PDF", "application/pdf")
+        self.assertEqual(result, "msg42_My_Report_Final_v2.pdf")
+
+    def test_sanitize_truncates_long_names(self) -> None:
+        long_name = ("a" * 200) + ".zip"
+        result = da.sanitize_asset_name(999, long_name, "application/zip")
+        self.assertTrue(result.startswith("msg999_"))
+        self.assertTrue(result.endswith(".zip"))
+        self.assertLessEqual(len(result), da.MAX_ASSET_NAME_LEN)
+
+    def test_sanitize_guesses_extension_from_mime(self) -> None:
+        result = da.sanitize_asset_name(7, "archive", "application/json")
+        self.assertEqual(result, "msg7_archive.json")
+
+    def test_sanitize_prevents_collision_with_message_id(self) -> None:
+        self.assertNotEqual(
+            da.sanitize_asset_name(1, "photo.jpg", "image/jpeg"),
+            da.sanitize_asset_name(2, "photo.jpg", "image/jpeg"),
+        )
+
+    def test_parse_chat_target(self) -> None:
+        self.assertEqual(da.parse_chat_target("me"), "me")
+        self.assertEqual(da.parse_chat_target("Saved"), "me")
+        self.assertEqual(da.parse_chat_target("-1001234567890"), -1001234567890)
+        self.assertEqual(da.parse_chat_target("@mychannel"), "@mychannel")
+
+    def test_parse_extensions(self) -> None:
+        self.assertEqual(da.parse_extensions("zip, .PDF, png, zip"), (".zip", ".pdf", ".png"))
+        self.assertEqual(da.parse_extensions(""), ())
+
+    def test_matches_media_filter(self) -> None:
+        self.assertTrue(da.matches_media_filter("photos", "all"))
+        self.assertTrue(da.matches_media_filter("documents", "documents"))
+        self.assertFalse(da.matches_media_filter("videos", "photos"))
+        self.assertFalse(da.matches_media_filter(None, "all"))
+
+    def test_matches_extensions(self) -> None:
+        self.assertTrue(da.matches_extensions("msg1_a.zip", ()))
+        self.assertTrue(da.matches_extensions("msg1_a.ZIP", (".zip", ".pdf")))
+        self.assertFalse(da.matches_extensions("msg1_a.png", (".zip", ".pdf")))
+
+    def test_classify_photo(self) -> None:
+        msg = SimpleNamespace(id=10, media=object(), photo=object(), document=None, file=SimpleNamespace(size=2048))
+        kind, name, mime, size = da.classify_message_media(msg)
+        self.assertEqual((kind, name, mime, size), ("photos", "photo_10.jpg", "image/jpeg", 2048))
+
+    def test_merge_manifest_deduplicates_and_sorts(self) -> None:
+        existing = {
+            "schema_version": 1,
+            "assets": [
+                {"message_id": 5, "asset_name": "msg5_old.pdf"},
+                {"message_id": 2, "asset_name": "msg2_first.png"},
+            ],
+        }
+        new_entries = [
+            {"message_id": 5, "asset_name": "msg5_old.pdf", "sha256": "abc"},
+            {"message_id": 10, "asset_name": "msg10_new.zip"},
+        ]
+        merged = da.merge_manifest(existing, new_entries)
+        self.assertEqual(merged["asset_count"], 3)
+        self.assertEqual([a["message_id"] for a in merged["assets"]], [2, 5, 10])
+        self.assertEqual(merged["assets"][1]["sha256"], "abc")
+
+
+class TestGitHubReleaseClient(unittest.TestCase):
+    def test_get_or_create_release_creates_on_404(self) -> None:
+        session = MagicMock()
+        not_found = MagicMock(status_code=404, ok=False, text="Not Found")
+        created = MagicMock(status_code=201, ok=True)
+        created.json.return_value = {"id": 123, "tag_name": "tg-assets-2026-12", "upload_url": "https://uploads.github.com/u{?name}"}
+        session.get.return_value = not_found
+        session.post.return_value = created
+
+        client = da.GitHubReleaseClient("owner/repo", "tok", session=session)
+        rel = client.get_or_create_release("tg-assets-2026-12", "Telegram Assets")
+        self.assertEqual(rel["id"], 123)
+        session.post.assert_called_once()
+
+    def test_upload_asset_posts_file_stream(self) -> None:
+        session = MagicMock()
+        ok_resp = MagicMock(status_code=201, ok=True)
+        ok_resp.json.return_value = {"id": 77, "name": "msg1_test.txt"}
+        session.post.return_value = ok_resp
+
+        client = da.GitHubReleaseClient("owner/repo", "tok", session=session)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "msg1_test.txt"
+            p.write_text("hello", encoding="utf-8")
+            result = client.upload_asset(
+                "https://uploads.github.com/repos/owner/repo/releases/1/assets{?name,label}",
+                p,
+                "msg1_test.txt",
+                content_type="text/plain",
+            )
+        self.assertEqual(result["name"], "msg1_test.txt")
+        _, kwargs = session.post.call_args
+        self.assertEqual(kwargs["params"], {"name": "msg1_test.txt"})
+        self.assertEqual(kwargs["headers"]["Content-Length"], "5")
+
+    def test_sha256_file(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "sample.json"
+            p.write_text(json.dumps({"ok": True}), encoding="utf-8")
+            digest = da.sha256_file(p)
+        self.assertEqual(len(digest), 64)
+
+
+if __name__ == "__main__":
+    unittest.main()

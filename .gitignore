@@ -1,0 +1,12 @@
+# Never commit Telegram sessions, secrets, or downloaded assets
+*.session
+*.session-journal
+.env
+.env.*
+downloads/
+tmp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+manifest.json
