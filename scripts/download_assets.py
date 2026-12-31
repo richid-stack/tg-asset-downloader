@@ -292,6 +292,28 @@ class GitHubReleaseClient:
         self._raise_for_status(create_resp, "create release")
         return create_resp.json()
 
+    def list_releases(self) -> list[dict[str, Any]]:
+        releases: list[dict[str, Any]] = []
+        page = 1
+        while True:
+            url = f"{GITHUB_API_BASE}/repos/{self.repo}/releases"
+            resp = self.session.get(url, params={"per_page": 100, "page": page}, timeout=30)
+            self._raise_for_status(resp, "list releases")
+            batch = resp.json()
+            releases.extend(batch)
+            if len(batch) < 100:
+                return releases
+            page += 1
+
+    def archived_names(self) -> set[str]:
+        """Names of fully uploaded assets in every release, so a new month does not refetch."""
+        return {
+            asset["name"]
+            for release in self.list_releases()
+            for asset in self.list_assets(release["id"])
+            if asset.get("state", "uploaded") == "uploaded" and asset["name"] != MANIFEST_ASSET_NAME
+        }
+
     def list_assets(self, release_id: int) -> list[dict[str, Any]]:
         assets: list[dict[str, Any]] = []
         page = 1
@@ -464,7 +486,12 @@ async def run_sync(cfg: Config) -> int:
     existing_assets: dict[str, dict[str, Any]] = {}
     if release_id is not None:
         for asset in gh.list_assets(release_id):
+            # A broken earlier upload blocks its own name; remove it and retry.
+            if asset.get("state", "uploaded") != "uploaded" and not cfg.dry_run:
+                gh.delete_asset(asset["id"])
+                continue
             existing_assets[asset["name"]] = asset
+    archived = gh.archived_names()
 
     existing_manifest: dict[str, Any] | None = None
     manifest_asset = existing_assets.get(MANIFEST_ASSET_NAME)
@@ -489,6 +516,20 @@ async def run_sync(cfg: Config) -> int:
         "failed": 0,
     }
     new_manifest_entries: list[dict[str, Any]] = []
+
+    def save_manifest() -> None:
+        updated = merge_manifest(existing_manifest, new_manifest_entries)
+        path = cfg.temp_dir / MANIFEST_ASSET_NAME
+        path.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
+        try:
+            old = existing_assets.get(MANIFEST_ASSET_NAME)
+            if old and old.get("id"):
+                gh.delete_asset(old["id"])
+            existing_assets[MANIFEST_ASSET_NAME] = gh.upload_asset(
+                upload_url, path, MANIFEST_ASSET_NAME, content_type="application/json"
+            )
+        finally:
+            path.unlink(missing_ok=True)
 
     session = StringSession(cfg.tg_string_session) if cfg.tg_string_session else StringSession()
     client = TelegramClient(session, cfg.tg_api_id, cfg.tg_api_hash)
@@ -526,9 +567,9 @@ async def run_sync(cfg: Config) -> int:
             if cfg.verbose_logs:
                 label = f"msg={message.id} {asset_name} ({kind}, {format_size(size_bytes) if size_bytes else 'unknown size'})"
 
-            if asset_name in existing_assets:
+            if asset_name in archived:
                 counts["skipped_duplicate"] += 1
-                print(f"[SKIP] {label} - already in release")
+                print(f"[SKIP] {label} - already archived")
                 continue
 
             if size_bytes is not None and size_bytes >= GITHUB_ASSET_LIMIT_BYTES:
@@ -576,6 +617,7 @@ async def run_sync(cfg: Config) -> int:
                     }
                 )
                 print(f"[OK] Uploaded {label}")
+                save_manifest()
             except Exception as exc:
                 counts["failed"] += 1
                 err_msg = str(exc) if cfg.verbose_logs else exc.__class__.__name__
@@ -586,23 +628,6 @@ async def run_sync(cfg: Config) -> int:
                 if dest_path.exists():
                     dest_path.unlink(missing_ok=True)
 
-        if not cfg.dry_run and new_manifest_entries and upload_url:
-            updated_manifest = merge_manifest(existing_manifest, new_manifest_entries)
-            manifest_path = cfg.temp_dir / MANIFEST_ASSET_NAME
-            manifest_path.write_text(json.dumps(updated_manifest, indent=2) + "\n", encoding="utf-8")
-            try:
-                old_manifest = existing_assets.get(MANIFEST_ASSET_NAME)
-                if old_manifest and old_manifest.get("id"):
-                    gh.delete_asset(old_manifest["id"])
-                gh.upload_asset(
-                    upload_url,
-                    manifest_path,
-                    MANIFEST_ASSET_NAME,
-                    content_type="application/json",
-                )
-                print(f"[OK] Updated private release manifest ({updated_manifest['asset_count']} total entries).")
-            finally:
-                manifest_path.unlink(missing_ok=True)
     finally:
         await client.disconnect()
         shutil.rmtree(cfg.temp_dir, ignore_errors=True)

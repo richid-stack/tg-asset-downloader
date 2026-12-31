@@ -50,9 +50,9 @@ on:
         type: boolean
         default: false
 
-  # Uncomment to run automatically every day at 02:00 UTC:
-  # schedule:
-  #   - cron: "0 2 * * *"
+  # Runs by itself every day at 02:00 UTC.
+  schedule:
+    - cron: "0 2 * * *"
 
 permissions:
   contents: read
@@ -89,7 +89,7 @@ jobs:
           TARGET_REPO: ${{ vars.TARGET_REPO || 'richid-stack/tg-asset-vault' }}
           RELEASE_TAG: ${{ inputs.release_tag || '' }}
           RELEASE_NAME: ${{ inputs.release_name || '' }}
-          SCAN_LIMIT: ${{ inputs.scan_limit || '50' }}
+          SCAN_LIMIT: ${{ github.event_name == 'schedule' && '0' || inputs.scan_limit || '50' }}
           MIN_MESSAGE_ID: ${{ inputs.min_message_id || '0' }}
           MEDIA_FILTER: ${{ inputs.media_filter || 'all' }}
           INCLUDE_EXTENSIONS: ${{ inputs.include_extensions || '' }}

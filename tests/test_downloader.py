@@ -125,5 +125,18 @@ class TestGitHubReleaseClient(unittest.TestCase):
         self.assertEqual(len(digest), 64)
 
 
+class TestArchivedNames(unittest.TestCase):
+    def test_looks_across_releases_and_ignores_broken_uploads(self) -> None:
+        client = da.GitHubReleaseClient("owner/repo", "tok", session=MagicMock())
+        client.list_releases = MagicMock(return_value=[{"id": 1}, {"id": 2}])
+        client.list_assets = MagicMock(
+            side_effect=[
+                [{"name": "msg1_a.zip", "state": "uploaded"}, {"name": da.MANIFEST_ASSET_NAME}],
+                [{"name": "msg2_b.zip", "state": "starter"}],
+            ]
+        )
+        self.assertEqual(client.archived_names(), {"msg1_a.zip"})
+
+
 if __name__ == "__main__":
     unittest.main()

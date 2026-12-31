@@ -51,7 +51,8 @@ Go to **Settings → Secrets and variables → Actions → New repository secret
 1. Open the **Actions** tab → **Sync Telegram Assets** → **Run workflow**.
 2. Start with **`dry_run: true`** to verify authentication and see how many items match.
 3. Run again with **`dry_run: false`** to upload assets into the private repo's Release (default tag: `tg-assets-YYYY-MM`).
-4. Reruns automatically skip assets already present in that release.
+4. Reruns automatically skip assets already present in any release.
+5. A scheduled run scans the whole chat every day at 02:00 UTC and fetches only new files.
 
 ### Notes & Limits
 - **2 GiB per file:** GitHub Releases caps each individual release asset at 2 GiB; larger files are skipped.
