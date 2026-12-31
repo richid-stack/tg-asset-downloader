@@ -64,7 +64,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - name: Checkout downloader repo
         uses: actions/checkout@v4
@@ -84,7 +84,7 @@ jobs:
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_SOURCE_CHAT: ${{ secrets.TG_SOURCE_CHAT }}
+          TG_SOURCE_CHAT: ${{ secrets.TG_SOURCE_CHAT || 'me' }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           TARGET_REPO: ${{ vars.TARGET_REPO || 'richid-stack/tg-asset-vault' }}
           RELEASE_TAG: ${{ inputs.release_tag || '' }}
@@ -95,7 +95,12 @@ jobs:
           INCLUDE_EXTENSIONS: ${{ inputs.include_extensions || '' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           VERBOSE_LOGS: ${{ inputs.verbose_logs || false }}
-        run: python scripts/download_assets.py
+        run: |
+          if [ -z "$TG_STRING_SESSION$TG_BOT_TOKEN" ]; then
+            echo "Not logged in to Telegram yet; nothing to do."
+            exit 0
+          fi
+          python scripts/download_assets.py
 
       - name: Clean temporary downloads
         if: always()

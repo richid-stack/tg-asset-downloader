@@ -45,6 +45,7 @@ from telethon.tl.types import (
 GITHUB_API_BASE = "https://api.github.com"
 GITHUB_ASSET_LIMIT_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB GitHub Release asset cap
 MANIFEST_ASSET_NAME = "manifest.json"
+PART_BYTES = 1900 * 1024 * 1024  # bigger files are stored as numbered parts
 MAX_ASSET_NAME_LEN = 120
 
 
@@ -209,6 +210,27 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def part_names(asset_name: str, size: int) -> list[str]:
+    """Release names for a file: itself, or numbered parts if it is too big."""
+    if size <= PART_BYTES:
+        return [asset_name]
+    total = -(-size // PART_BYTES)
+    return [f"{asset_name}.part{i:02d}of{total:02d}" for i in range(1, total + 1)]
+
+
+def write_part(source: Path, dest: Path, index: int) -> None:
+    """Copy the index-th (from 0) PART_BYTES slice of source into dest."""
+    with source.open("rb") as src, dest.open("wb") as out:
+        src.seek(index * PART_BYTES)
+        left = PART_BYTES
+        while left:
+            chunk = src.read(min(left, 1024 * 1024))
+            if not chunk:
+                break
+            out.write(chunk)
+            left -= len(chunk)
 
 
 def merge_manifest(existing: dict[str, Any] | None, new_entries: list[dict[str, Any]]) -> dict[str, Any]:
@@ -512,7 +534,6 @@ async def run_sync(cfg: Config) -> int:
         "matched": 0,
         "uploaded": 0,
         "skipped_duplicate": 0,
-        "skipped_too_large": 0,
         "failed": 0,
     }
     new_manifest_entries: list[dict[str, Any]] = []
@@ -540,7 +561,7 @@ async def run_sync(cfg: Config) -> int:
             if not await client.is_user_authorized():
                 raise RuntimeError(
                     "TG_STRING_SESSION is invalid or expired. "
-                    "Re-run scripts/generate_session.py locally and update the secret."
+                    "Run the Log in to Telegram workflow again."
                 )
         else:
             await client.start(bot_token=cfg.tg_bot_token)
@@ -567,14 +588,9 @@ async def run_sync(cfg: Config) -> int:
             if cfg.verbose_logs:
                 label = f"msg={message.id} {asset_name} ({kind}, {format_size(size_bytes) if size_bytes else 'unknown size'})"
 
-            if asset_name in archived:
+            if asset_name in archived or (size_bytes and set(part_names(asset_name, size_bytes)) <= archived):
                 counts["skipped_duplicate"] += 1
                 print(f"[SKIP] {label} - already archived")
-                continue
-
-            if size_bytes is not None and size_bytes >= GITHUB_ASSET_LIMIT_BYTES:
-                counts["skipped_too_large"] += 1
-                print(f"[SKIP] {label} - exceeds GitHub 2 GiB release asset limit")
                 continue
 
             if cfg.dry_run:
@@ -591,15 +607,21 @@ async def run_sync(cfg: Config) -> int:
                     continue
 
                 actual_size = downloaded.stat().st_size
-                if actual_size >= GITHUB_ASSET_LIMIT_BYTES:
-                    counts["skipped_too_large"] += 1
-                    print(f"[SKIP] {label} - downloaded size exceeds GitHub 2 GiB limit")
-                    continue
-
                 digest = sha256_file(downloaded)
                 content_type = mime_type or mimetypes.guess_type(asset_name)[0] or "application/octet-stream"
-                uploaded = gh.upload_asset(upload_url, downloaded, asset_name, content_type=content_type)
-                existing_assets[asset_name] = uploaded
+                names = part_names(asset_name, actual_size)
+                for index, name in enumerate(names):
+                    if name in archived:
+                        continue
+                    piece = downloaded
+                    if len(names) > 1:
+                        piece = cfg.temp_dir / name
+                        write_part(downloaded, piece, index)
+                    try:
+                        existing_assets[name] = gh.upload_asset(upload_url, piece, name, content_type=content_type)
+                    finally:
+                        if piece != downloaded:
+                            piece.unlink(missing_ok=True)
                 counts["uploaded"] += 1
 
                 msg_date = message.date.astimezone(dt.timezone.utc).isoformat() if message.date else None
@@ -610,6 +632,7 @@ async def run_sync(cfg: Config) -> int:
                         "media_kind": kind,
                         "original_name": original_name,
                         "asset_name": asset_name,
+                        "parts": names,
                         "mime_type": content_type,
                         "size_bytes": actual_size,
                         "sha256": digest,
@@ -638,7 +661,6 @@ async def run_sync(cfg: Config) -> int:
         f"matched={counts['matched']}, "
         f"uploaded={counts['uploaded']}, "
         f"skipped_duplicate={counts['skipped_duplicate']}, "
-        f"skipped_too_large={counts['skipped_too_large']}, "
         f"failed={counts['failed']}"
     )
     return 1 if counts["failed"] > 0 else 0

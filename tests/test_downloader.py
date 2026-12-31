@@ -138,5 +138,24 @@ class TestArchivedNames(unittest.TestCase):
         self.assertEqual(client.archived_names(), {"msg1_a.zip"})
 
 
+class TestSplitting(unittest.TestCase):
+    def test_big_file_splits_and_rejoins(self) -> None:
+        old, da.PART_BYTES = da.PART_BYTES, 4
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                source = Path(td) / "a.bin"
+                source.write_bytes(b"0123456789")
+                names = da.part_names("a.bin", 10)
+                self.assertEqual(names, ["a.bin.part01of03", "a.bin.part02of03", "a.bin.part03of03"])
+                joined = b""
+                for index, name in enumerate(names):
+                    da.write_part(source, Path(td) / name, index)
+                    joined += (Path(td) / name).read_bytes()
+                self.assertEqual(joined, b"0123456789")
+                self.assertEqual(da.part_names("a.bin", 4), ["a.bin"])
+        finally:
+            da.PART_BYTES = old
+
+
 if __name__ == "__main__":
     unittest.main()
