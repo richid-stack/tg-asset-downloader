@@ -157,5 +157,20 @@ class TestSplitting(unittest.TestCase):
             da.PART_BYTES = old
 
 
+class TestRepeats(unittest.TestCase):
+    def test_same_file_is_recognised_from_old_and_new_entries(self) -> None:
+        client = da.GitHubReleaseClient("owner/repo", "tok", session=MagicMock())
+        client.list_releases = MagicMock(return_value=[{"id": 1}])
+        client.list_assets = MagicMock(return_value=[{"id": 9, "name": da.MANIFEST_ASSET_NAME}])
+        client.download_asset_json = MagicMock(return_value={"assets": [
+            {"original_name": "a.zip", "size_bytes": 5},
+            {"tg_file_id": 77, "original_name": "photo_1.jpg", "size_bytes": 3},
+        ]})
+        known = client.archived_keys()
+        self.assertTrue(da.file_keys(1, "a.zip", 5) & known)
+        self.assertTrue(da.file_keys(77, "photo_2.jpg", 3) & known)
+        self.assertFalse(da.file_keys(2, "a.zip", 6) & known)
+
+
 if __name__ == "__main__":
     unittest.main()
