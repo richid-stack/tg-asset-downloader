@@ -233,6 +233,16 @@ def write_part(source: Path, dest: Path, index: int) -> None:
             left -= len(chunk)
 
 
+def file_keys(file_id: int | None, name: str | None, size: int | None) -> set[tuple]:
+    """Ways to recognise the same file again when it is posted twice."""
+    keys: set[tuple] = set()
+    if file_id:
+        keys.add(("id", file_id))
+    if name and size:
+        keys.add(("file", name, size))
+    return keys
+
+
 def merge_manifest(existing: dict[str, Any] | None, new_entries: list[dict[str, Any]]) -> dict[str, Any]:
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     by_asset: dict[str, dict[str, Any]] = {}
@@ -335,6 +345,18 @@ class GitHubReleaseClient:
             for asset in self.list_assets(release["id"])
             if asset.get("state", "uploaded") == "uploaded" and asset["name"] != MANIFEST_ASSET_NAME
         }
+
+    def archived_keys(self) -> set[tuple]:
+        """File keys recorded in the manifest of every release."""
+        keys: set[tuple] = set()
+        for release in self.list_releases():
+            for asset in self.list_assets(release["id"]):
+                if asset["name"] != MANIFEST_ASSET_NAME or asset.get("state", "uploaded") != "uploaded":
+                    continue
+                manifest = self.download_asset_json(asset["id"]) or {}
+                for e in manifest.get("assets", []):
+                    keys |= file_keys(e.get("tg_file_id"), e.get("original_name"), e.get("size_bytes"))
+        return keys
 
     def list_assets(self, release_id: int) -> list[dict[str, Any]]:
         assets: list[dict[str, Any]] = []
@@ -514,6 +536,7 @@ async def run_sync(cfg: Config) -> int:
                 continue
             existing_assets[asset["name"]] = asset
     archived = gh.archived_names()
+    known_files = gh.archived_keys()
 
     existing_manifest: dict[str, Any] | None = None
     manifest_asset = existing_assets.get(MANIFEST_ASSET_NAME)
@@ -593,7 +616,16 @@ async def run_sync(cfg: Config) -> int:
                 print(f"[SKIP] {label} - already archived")
                 continue
 
+            media = getattr(message, "photo", None) or getattr(message, "document", None)
+            file_id = getattr(media, "id", None)
+            keys = file_keys(file_id, original_name, size_bytes)
+            if keys & known_files:
+                counts["skipped_duplicate"] += 1
+                print(f"[SKIP] {label} - same file already archived")
+                continue
+
             if cfg.dry_run:
+                known_files |= keys
                 print(f"[DRY-RUN] Would upload {label}")
                 continue
 
@@ -633,6 +665,7 @@ async def run_sync(cfg: Config) -> int:
                         "original_name": original_name,
                         "asset_name": asset_name,
                         "parts": names,
+                        "tg_file_id": file_id,
                         "mime_type": content_type,
                         "size_bytes": actual_size,
                         "sha256": digest,
@@ -641,6 +674,7 @@ async def run_sync(cfg: Config) -> int:
                 )
                 print(f"[OK] Uploaded {label}")
                 save_manifest()
+                known_files |= keys
             except Exception as exc:
                 counts["failed"] += 1
                 err_msg = str(exc) if cfg.verbose_logs else exc.__class__.__name__

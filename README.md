@@ -41,5 +41,6 @@ Run **Actions → Log in to Telegram**. When the code arrives, add a repository 
 
 ### Notes & Limits
 - **Big files:** anything over 1900 MiB is uploaded as `name.part01of02`, `name.part02of02`. Download all parts and run `cat name.part* > name` (Windows: `copy /b name.part01of02+name.part02of02 name`).
+- **No repeats:** a file posted or forwarded again is skipped.
 - **No git bloat:** Files are streamed to `$RUNNER_TEMP`, uploaded one at a time, and immediately deleted. Nothing is committed to git.
 - **Manifest:** A `manifest.json` file mapping each `msg<id>_...` release asset back to its original filename, date, size, and SHA-256 hash is maintained inside the private release itself.
