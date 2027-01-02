@@ -1,6 +1,7 @@
 name: Sync Sonniss GDC Audio
 
-# Official Sonniss downloads into the PRIVATE vault. The licence allows use in
+# Downloads from the mirror listed on sonniss.com/gameaudiogdc into the PRIVATE vault.
+# The licence allows use in
 # games but not re-sharing the sound files, so never make them public.
 on:
   workflow_dispatch:
@@ -29,7 +30,7 @@ jobs:
             if gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx "$f.done"; then
               echo "skip $f"; continue
             fi
-            curl -fSL --retry 5 -o "$f" "https://downloads.sonniss.com/$f"
+            curl -fSL --retry 5 -o "$f" "https://hippolytus.feralhosting.com/sonniss/$f"
             split -b 1900M -d "$f" "$f.part"
             rm "$f"
             for p in "$f".part*; do gh release upload "$TAG" "$p" -R "$REPO" --clobber; rm "$p"; done
