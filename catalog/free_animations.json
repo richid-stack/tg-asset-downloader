@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "default_release_tag": "free-animations-2027-01",
+  "sources": [
+    {
+      "id": "kinemiq-cc0-fbx",
+      "name": "KinemIQ - 35 Free CC0 Game Animations (FBX)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "direct_url",
+      "url": "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_FBX.zip",
+      "filename": "02_kinemiq_free_cc0_fbx.zip",
+      "notes": "35 CC0 humanoid animations (FBX) for Unity/Unreal/Blender/Godot."
+    },
+    {
+      "id": "kinemiq-cc0-glb",
+      "name": "KinemIQ - 35 Free CC0 Game Animations (GLB)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "direct_url",
+      "url": "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip",
+      "filename": "02_kinemiq_free_cc0_glb.zip",
+      "notes": "35 CC0 humanoid animations (GLB) for Godot/Three.js/Web/Blender."
+    },
+    {
+      "id": "quaternius-ual1-gltf-github",
+      "name": "Quaternius - Universal Animation Library 1 (GLTF mirror)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/J-Ponzo/gltf-universal-animation-library/zip/refs/heads/main",
+      "filename": "02_quaternius_ual1_gltf_cc0.zip",
+      "notes": "Free Standard edition of Quaternius Universal Animation Library (CC0)."
+    },
+    {
+      "id": "vuena-mega-starter-cc0",
+      "name": "Vuena - 76 Free CC0 Game Assets (GLB)",
+      "category": "06_CHARACTERS_VEHICLES_PROPS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/Vuena/free-game-assets-mega-starter-cc0/zip/refs/heads/main",
+      "filename": "06_vuena_mega_starter_cc0_glb.zip",
+      "notes": "76 CC0 GLB assets: rigged characters, animals, toy cars, props."
+    },
+    {
+      "id": "bandai-namco-motiondataset",
+      "name": "Bandai Namco Research Motion Dataset (~3,000 BVH motions)",
+      "category": "01_NPC_MOCAP",
+      "license": "CC-BY-NC-4.0",
+      "commercial_ok": false,
+      "attribution_required": true,
+      "attribution": "Bandai Namco Research Inc. (CC BY-NC 4.0) - Non-Commercial only",
+      "type": "github_zip",
+      "url": "https://codeload.github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset/zip/refs/heads/master",
+      "filename": "01_bandai_namco_motiondataset_bvh_cc_by_nc.zip",
+      "notes": "Stylized moods, fighting, locomotion, everyday actions (BVH). NON-COMMERCIAL license."
+    },
+    {
+      "id": "cmu-mocap-bvh",
+      "name": "CMU Motion Capture Database (~2,600 BVH recordings)",
+      "category": "01_NPC_MOCAP",
+      "license": "CMU Academic/Free (check README)",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "CMU Graphics Lab Motion Capture Database (http://mocap.cs.cmu.edu)",
+      "type": "github_zip",
+      "large_optional": "cmu",
+      "url": "https://codeload.github.com/una-dinosauria/cmu-mocap/zip/refs/heads/master",
+      "filename": "01_cmu_mocap_database_bvh.zip",
+      "notes": "Large (~1 GB) BVH conversion of the Carnegie Mellon mocap database."
+    },
+    {
+      "id": "quaternius-ual1-itch",
+      "name": "Quaternius - Universal Animation Library 1 [Standard] (itch.io)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "itch_free",
+      "url": "https://quaternius.itch.io/universal-animation-library",
+      "filename": "02_quaternius_ual1_standard_cc0.zip",
+      "notes": "Free Standard edition (FBX/GLB for Godot, Unity, Unreal)."
+    },
+    {
+      "id": "quaternius-ual2-itch",
+      "name": "Quaternius - Universal Animation Library 2 [Standard] (itch.io)",
+      "category": "03_COMBAT_WEAPONS_LIFE",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "itch_free",
+      "url": "https://quaternius.itch.io/universal-animation-library-2",
+      "filename": "03_quaternius_ual2_standard_cc0.zip",
+      "notes": "Free Standard edition (melee combos, parkour, farming, zombie, etc.)."
+    },
+    {
+      "id": "kaykit-character-animations",
+      "name": "KayKit - Character Animations (161 CC0 animations, FBX + GLTF)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "itch_free",
+      "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "filename": "02_kaykit_character_animations_cc0.zip",
+      "notes": "161 humanoid animations: locomotion, melee, ranged, aiming/reloading, tools, simulation."
+    },
+    {
+      "id": "kaykit-adventurers",
+      "name": "KayKit - Character Pack: Adventurers (Free CC0)",
+      "category": "06_CHARACTERS_VEHICLES_PROPS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "itch_free",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers",
+      "filename": "06_kaykit_adventurers_free_cc0.zip",
+      "notes": "5 rigged CC0 characters compatible with KayKit Character Animations."
+    },
+    {
+      "id": "motifect-locomotion",
+      "name": "Motifect - Locomotion Motion Pack (45 FBX + BVH)",
+      "category": "02_LOCOMOTION_COMBAT",
+      "license": "Free commercial use (check README)",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "itch_free",
+      "url": "https://motifect.itch.io/motifect-locomotion-motion-pack",
+      "filename": "02_motifect_locomotion_45_fbx_bvh.zip",
+      "notes": "45 locomotion animations: idle, walk, run, sprint, crawl, climb, roll, dodge."
+    },
+    {
+      "id": "cube-road-heroes-free",
+      "name": "Cube Road Heroes Free (3 rigged heroes x 55 car/work/fight/weapon anims)",
+      "category": "05_VEHICLES_AND_INTERACTIONS",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Cube Road Heroes by Sneznyj 3D (sneznyj.com), CC BY 4.0",
+      "type": "itch_free",
+      "url": "https://sneznyj.itch.io/cube-road-heroes-free",
+      "filename": "05_cube_road_heroes_free_cc_by_4.zip",
+      "notes": "Enter/exit car, drive, steer, reverse, honk, handbrake, repair, refuel, push, combat, weapons."
+    },
+    {
+      "id": "haley-tuffles-mocap",
+      "name": "Haley Tuffles - 100+ Free Pre-cleaned Mocap Pack (BVH, FBX, BLEND)",
+      "category": "01_NPC_MOCAP",
+      "license": "Free / no mandatory credit",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "playwright_mediafire",
+      "url": "https://www.mediafire.com/file/dlz7f4xyg1436ln/HaleyTufflesPremadeMocapPack.zip/file",
+      "filename": "01_haley_tuffles_100plus_mocap.zip",
+      "notes": "100+ actor mocap animations: general, combat, emotes, skating."
+    },
+    {
+      "id": "indie-forge-city-car",
+      "name": "Indie Forge Studio - Animated City Car (CC0 GLB)",
+      "category": "06_CHARACTERS_VEHICLES_PROPS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "playwright_direct_glb",
+      "url": "https://indieforgestudio.com/3d-assets/city-car-8e45/",
+      "filename": "06_indie_forge_city_car_cc0.glb",
+      "notes": "Animated doors, bonnet, boot, wheel-roll (CC0 GLB)."
+    },
+    {
+      "id": "indie-forge-compact-city-car",
+      "name": "Indie Forge Studio - Animated Compact City Car (CC0 GLB)",
+      "category": "06_CHARACTERS_VEHICLES_PROPS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "playwright_direct_glb",
+      "url": "https://indieforgestudio.com/3d-assets/compact-city-car/",
+      "filename": "06_indie_forge_compact_city_car_cc0.glb",
+      "notes": "Animated compact city car (doors, bonnet, wheel-roll, CC0 GLB)."
+    }
+  ],
+  "manual_only": [
+    {
+      "name": "Low Poly Cars (10 animated vehicles) - Titanium Games",
+      "url": "https://bptpolat.itch.io/low-poly-cars",
+      "reason": "Currently unavailable on itch.io."
+    },
+    {
+      "name": "NPCMotion (76 AI-generated FBX/glTF animations)",
+      "url": "https://www.npcmotion.com/animations",
+      "reason": "Requires free account sign-up to download."
+    },
+    {
+      "name": "KinemIQ full 460-clip library / 285 mocap clips",
+      "url": "https://kinemiq.app/free-game-animations/",
+      "reason": "Interactive browser exporter (35 CC0 clips are auto-downloaded from GitHub Releases)."
+    },
+    {
+      "name": "Rokoko Free Mocap Collections",
+      "url": "https://www.rokoko.com/resources",
+      "reason": "Gated behind email/account forms."
+    },
+    {
+      "name": "Mixamo",
+      "url": "https://www.mixamo.com/",
+      "reason": "Requires Adobe account sign-in."
+    },
+    {
+      "name": "Fab / Unreal Marketplace (Voxel Cars, MC Village Life, Free NPC Idle Pack, UE Game Animation Sample)",
+      "url": "https://www.fab.com/",
+      "reason": "Requires Epic Games account login (Voxel Cars listing: https://www.fab.com/listings/7a796137-9456-4c55-a46f-817d63ff6f89)."
+    },
+    {
+      "name": "SFU Motion Capture Database",
+      "url": "https://mocap.cs.sfu.ca/",
+      "reason": "Per-clip university portal; download needed BVH/C3D categories manually."
+    },
+    {
+      "name": "OpenGameArt",
+      "url": "https://opengameart.org/",
+      "reason": "Individual community posts; browse and pick specific CC0/CC-BY packs."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: Sync Free Game Animations
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag in private vault repo (separate from Telegram releases)"
+        required: true
+        type: string
+        default: "free-animations-2027-01"
+      include_noncommercial:
+        description: "Include CC-BY-NC datasets (e.g. Bandai Namco ~3,000 BVH motions)"
+        required: true
+        type: boolean
+        default: true
+      include_large_cmu:
+        description: "Include large CMU mocap database (~1 GB BVH)"
+        required: true
+        type: boolean
+        default: true
+      dry_run:
+        description: "List packs that would be downloaded without uploading"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-free-animations-${{ inputs.release_tag || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  sync-animations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout downloader repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Download free animation packs and upload to vault release
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          TARGET_REPO: ${{ vars.TARGET_REPO || 'richid-stack/tg-asset-vault' }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'free-animations-2027-01' }}
+          INCLUDE_NONCOMMERCIAL: ${{ inputs.include_noncommercial }}
+          INCLUDE_LARGE_CMU: ${{ inputs.include_large_cmu }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: python scripts/download_free_animations.py
+
+      - name: Clean temporary downloads
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/free_anim_downloader"
