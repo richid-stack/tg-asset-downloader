@@ -44,3 +44,10 @@ Run **Actions → Log in to Telegram**. When the code arrives, add a repository 
 - **No repeats:** a file posted or forwarded again is skipped.
 - **No git bloat:** Files are streamed to `$RUNNER_TEMP`, uploaded one at a time, and immediately deleted. Nothing is committed to git.
 - **Manifest:** A `manifest.json` file mapping each `msg<id>_...` release asset back to its original filename, date, size, and SHA-256 hash is maintained inside the private release itself.
+
+## Free 3D Models, Animations & Mocap
+
+- **Sync Free Game Animations** (`.github/workflows/sync-free-animations.yml`) populates `free-animations-2027-01` from `catalog/free_animations.json`.
+- **Sync Free 3D Models & Mocap** (`.github/workflows/sync-free-models.yml`) populates `free-models-2027-01` in resumable ≤1.65 GiB ZIP chunks from open Hugging Face datasets (Microsoft Rocketbox rigged humans & NPC mocap, Parkour mocap, 100STYLE, RoboCasa365, Google Scanned Objects, NVIDIA SimReady, PLATEAU city tiles, Objaverse Clean), Poly Haven CC0 models, FreeGameUI CC0 building/vehicle kits, Blendkit free API, and optional `SKETCHFAB_API_TOKEN`.
+- See [`docs/MEGASCANS_AND_MANUAL_CHECKLIST.md`](docs/MEGASCANS_AND_MANUAL_CHECKLIST.md) for claiming the free Quixel Megascans library on Fab, downloading via `StarksLabs/epic-fab`, and grabbing high-ROI manual packs.
+

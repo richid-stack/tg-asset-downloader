@@ -1,0 +1,88 @@
+name: Sync Free 3D Models & Mocap
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag in private vault repo"
+        required: true
+        type: string
+        default: "free-models-2027-01"
+      include_wave1:
+        description: "Wave 1: Rocketbox rigged humans (MIT), Rocketbox NPC mocap (MIT), Parkour mocap (Apache-2.0), 100STYLE skeleton (CC-BY-4.0)"
+        required: true
+        type: boolean
+        default: true
+      include_wave2:
+        description: "Wave 2: Poly Haven (522 CC0), FreeGameUI kits (CC0), RoboCasa365, Google Scanned Objects, SimReady industrial"
+        required: true
+        type: boolean
+        default: true
+      include_wave3:
+        description: "Wave 3: PLATEAU city tiles, Objaverse Clean top 600, Blendkit curated, optional Sketchfab API"
+        required: true
+        type: boolean
+        default: true
+      include_blendkit:
+        description: "Include Blendkit free curated API search (inside Wave 3)"
+        required: false
+        type: boolean
+        default: true
+      include_sketchfab_api:
+        description: "Include Sketchfab API v3 search if SKETCHFAB_API_TOKEN secret is set"
+        required: false
+        type: boolean
+        default: true
+      only_sources:
+        description: "Optional comma-separated source IDs (e.g. rocketbox-avatars-engine,polyhaven-pbr-models)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "List planned files/chunks without downloading or uploading"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-free-models-${{ inputs.release_tag || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  sync-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Checkout downloader repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install requests
+
+      - name: Download free 3D models & mocap packs and upload to vault release
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          TARGET_REPO: ${{ vars.TARGET_REPO || 'richid-stack/tg-asset-vault' }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'free-models-2027-01' }}
+          INCLUDE_WAVE1: ${{ inputs.include_wave1 }}
+          INCLUDE_WAVE2: ${{ inputs.include_wave2 }}
+          INCLUDE_WAVE3: ${{ inputs.include_wave3 }}
+          INCLUDE_BLENDKIT: ${{ inputs.include_blendkit }}
+          INCLUDE_SKETCHFAB_API: ${{ inputs.include_sketchfab_api }}
+          ONLY_SOURCES: ${{ inputs.only_sources || '' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: python scripts/download_free_models.py
+
+      - name: Clean temporary downloads
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/free_models_downloader"
