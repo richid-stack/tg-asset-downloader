@@ -573,6 +573,9 @@ def run_freegameui_kits(
         zip_path.unlink(missing_ok=True)
 
 
+BLENDKIT_HOSTS = ("www.blenderkit.com", "www.blendkit.com")
+
+
 def run_blendkit_search(
     session: requests.Session,
     src: dict[str, Any],
@@ -603,14 +606,21 @@ def run_blendkit_search(
     try:
         with zipfile.ZipFile(zip_path, mode="w", allowZip64=True) as zf:
             for q in queries:
-                search_url = (
-                    "https://www.blendkit.com/api/v1/search/"
-                    f"?query=is_free:true+asset_type:model+{quote(q)}&page_size={per_query}&order=-score"
-                )
-                try:
-                    results = http_get_with_retry(session, search_url, timeout=(20, 60)).json().get("results", [])
-                except Exception as exc:
-                    log(f"    WARN blendkit search '{q}': {str(exc)[:100]}")
+                results = None
+                errors = []
+                for host in BLENDKIT_HOSTS:
+                    search_url = (
+                        f"https://{host}/api/v1/search/"
+                        f"?query={quote(q)}+asset_type:model+is_free:true&page_size={per_query}&order=-score"
+                    )
+                    try:
+                        results = http_get_with_retry(session, search_url, timeout=(20, 60)).json().get("results", [])
+                        break
+                    except Exception as exc:
+                        # Drop the URL so the log keeps the actual reason.
+                        errors.append(f"{host}: {str(exc).split(': ', 1)[-1][-200:]}")
+                if results is None:
+                    log(f"    WARN blendkit search '{q}' failed: {' | '.join(errors)}")
                     continue
 
                 for item in results:
@@ -768,6 +778,12 @@ def run_sketchfab_search(
 POLYHAVEN_MAPS = ("Diffuse", "nor_gl", "Rough", "AO", "Displacement")
 
 
+AMBIENTCG_FILTERS = {
+    "ambientcg_materials": "type=material&technique=surface-photogrammetry",
+    "ambientcg_decals": "type=decal",
+}
+
+
 def list_cc0_items(session: requests.Session, src: dict[str, Any]) -> list[str]:
     """Return asset IDs for a CC0 library source, most popular first."""
     provider, max_items = src["provider"], int(src["max_items"])
@@ -776,9 +792,9 @@ def list_cc0_items(session: requests.Session, src: dict[str, Any]) -> list[str]:
         data = http_get_with_retry(session, f"https://api.polyhaven.com/assets?t={kind}", timeout=(20, 60)).json()
         ids = sorted(data, key=lambda i: (-int(data[i].get("download_count") or 0), i))
         return ids[:max_items]
-    if provider == "ambientcg_materials":
+    if provider in AMBIENTCG_FILTERS:
         url = (
-            "https://ambientcg.com/api/v3/assets?type=material&technique=surface-photogrammetry"
+            f"https://ambientcg.com/api/v3/assets?{AMBIENTCG_FILTERS[provider]}"
             f"&sort=popular&limit={min(max_items, 500)}"
         )
         data = http_get_with_retry(session, url, timeout=(20, 60)).json()
@@ -790,7 +806,7 @@ def list_cc0_items(session: requests.Session, src: dict[str, Any]) -> list[str]:
 def cc0_item_files(session: requests.Session, src: dict[str, Any], item_id: str) -> list[tuple[str, str]]:
     """Return (archive_path, url) pairs for one asset."""
     provider, res = src["provider"], src["resolution"]
-    if provider == "ambientcg_materials":
+    if provider in AMBIENTCG_FILTERS:
         name = f"{item_id}_{res}.zip"
         return [(name, f"https://ambientcg.com/get?file={name}")]
     info = http_get_with_retry(session, f"https://api.polyhaven.com/files/{item_id}", timeout=(20, 60)).json()

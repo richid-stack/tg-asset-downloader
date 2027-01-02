@@ -653,6 +653,96 @@
         "metadata.jsonl"
       ],
       "archive_prefix": "02_sign_language_hands_cc0"
+    },
+    {
+      "id": "blendkit-town-weapons",
+      "wave": "wave3",
+      "optional_flag": "include_blendkit",
+      "name": "BlenderKit free small-town, police and weapon models",
+      "category": "06_VEHICLES_WEAPONS_MISC",
+      "license": "Royalty Free / CC0 (per model, check metadata)",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "blendkit_search",
+      "queries": [
+        "police car",
+        "american diner",
+        "diner booth",
+        "police station",
+        "jail cell",
+        "warehouse shelving",
+        "bar stool counter",
+        "pistol",
+        "shotgun",
+        "revolver",
+        "baseball bat",
+        "crowbar",
+        "broken glass"
+      ],
+      "per_query": 15,
+      "file_type_preference": [
+        "gltf_godot",
+        "gltf",
+        "blend"
+      ],
+      "allowed_licenses": [
+        "royalty_free",
+        "cc_zero",
+        "cc0"
+      ],
+      "archive_prefix": "07_blendkit_town_weapons",
+      "notes": "Polite API pull from blendkit.com (free assets only, prefers gltf_godot -> gltf -> blend)."
+    },
+    {
+      "id": "sketchfab-town-weapons",
+      "wave": "wave3",
+      "optional_flag": "include_sketchfab_api",
+      "requires_env": "SKETCHFAB_API_TOKEN",
+      "name": "Sketchfab CC0/CC-BY small-town, police and weapon models",
+      "category": "06_VEHICLES_WEAPONS_MISC",
+      "license": "CC0 / CC-BY (per model)",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Individual Sketchfab authors saved in sketchfab_attributions.jsonl",
+      "type": "sketchfab_search",
+      "queries": [
+        "police car",
+        "american diner",
+        "diner booth",
+        "police station",
+        "jail cell",
+        "warehouse shelving",
+        "bar stool counter",
+        "pistol",
+        "shotgun",
+        "revolver",
+        "baseball bat",
+        "crowbar",
+        "broken glass",
+        "fps arms pistol reload",
+        "american pickup truck"
+      ],
+      "per_query": 10,
+      "licenses": "cc0,by",
+      "max_archive_bytes": 150000000,
+      "archive_prefix": "07_sketchfab_town_weapons_cc",
+      "notes": "Skips cleanly when SKETCHFAB_API_TOKEN secret is not configured."
+    },
+    {
+      "wave": "wave2",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "id": "ambientcg-decals",
+      "name": "ambientCG decals for impact and wear (2K, top 120)",
+      "category": "VFX_DECALS",
+      "attribution": "ambientCG - CC0",
+      "type": "cc0_library",
+      "provider": "ambientcg_decals",
+      "resolution": "2K-PNG",
+      "max_items": 120,
+      "items_per_chunk": 40,
+      "archive_prefix": "07_ambientcg_decals_2k_cc0"
     }
   ],
   "manual_only": [
