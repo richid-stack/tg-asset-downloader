@@ -185,6 +185,66 @@
       "url": "https://indieforgestudio.com/3d-assets/compact-city-car/",
       "filename": "06_indie_forge_compact_city_car_cc0.glb",
       "notes": "Animated compact city car (doors, bonnet, wheel-roll, CC0 GLB)."
+    },
+    {
+      "id": "mesh2motion-assets-cc0",
+      "name": "Mesh2Motion - CC0 Models, Rigs & Animations (incl. Pistol/Rifle/Zombie)",
+      "category": "04_WEAPONS_AND_RIGS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/Mesh2Motion/mesh2motion-assets/zip/refs/heads/main",
+      "filename": "04_mesh2motion_assets_cc0.zip",
+      "notes": "Open-source Mixamo alternative assets (~600 MB): Blender rigs, humanoid/zombie/horror models, pistol aim/prone, rifle idle/reload, locomotion."
+    },
+    {
+      "id": "blender-vehicles-cc0",
+      "name": "blender-vehicles - Drivable Cars Generator & Specs (CC0 GLB output)",
+      "category": "06_CAR_MODELS_AND_SYSTEMS",
+      "license": "GPL-3.0 (scripts) / CC0-1.0 (exported GLB cars)",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/mcfletch/blender-vehicles/zip/refs/heads/main",
+      "filename": "06_blender_vehicles_drivable_cars.zip",
+      "notes": "Drivable cars with 4 LODs, cabin, dash, glowing dials, steering wheel, doors, wheels, seats, lamps, mass/power/grip metadata."
+    },
+    {
+      "id": "godot-easy-vehicle-physics",
+      "name": "Godot Easy Vehicle Physics (MIT raycast vehicle controller)",
+      "category": "07_VEHICLE_PHYSICS_SYSTEMS",
+      "license": "MIT",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/DAShoe1/Godot-Easy-Vehicle-Physics/zip/refs/heads/main",
+      "filename": "07_godot_easy_vehicle_physics_mit.zip",
+      "notes": "Complete raycast rigid-body vehicle physics for Godot 4.2+: steering/countersteer assists, suspension, 4 example vehicles."
+    },
+    {
+      "id": "godot-advanced-vehicle",
+      "name": "Godot Advanced Vehicle (MIT Pacejka tire/drivetrain simulation)",
+      "category": "07_VEHICLE_PHYSICS_SYSTEMS",
+      "license": "MIT",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/Dechode/Godot-Advanced-Vehicle/zip/refs/heads/main",
+      "filename": "07_godot_advanced_vehicle_mit.zip",
+      "notes": "RWD/FWD/AWD, Pacejka & brush tire models, tire wear, fuel consumption for Godot."
+    },
+    {
+      "id": "godot4-arcade-vehicle-framework",
+      "name": "Godot 4 Arcade Vehicle Framework (MIT RayCast3D suspension)",
+      "category": "07_VEHICLE_PHYSICS_SYSTEMS",
+      "license": "MIT",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "github_zip",
+      "url": "https://codeload.github.com/HaileNegash/godot4-vehicle-framework/zip/refs/heads/main",
+      "filename": "07_godot4_arcade_vehicle_framework_mit.zip",
+      "notes": "Modular name-independent 4-wheel arcade vehicle physics framework for Godot 4."
     }
   ],
   "manual_only": [
