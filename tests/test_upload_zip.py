@@ -21,6 +21,7 @@ class TestUploadZip(unittest.TestCase):
             with zipfile.ZipFile(src, "w") as z:
                 for name, blob in data.items():
                     z.writestr(name, blob)
+                z.writestr("huge.blend", os.urandom(2000))
             seen: dict[str, dict[str, bytes]] = {}
 
             def fake_upload(_tag: str, path: Path) -> None:
