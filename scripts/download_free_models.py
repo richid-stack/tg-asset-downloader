@@ -765,6 +765,120 @@ def run_sketchfab_search(
         zip_path.unlink(missing_ok=True)
 
 
+POLYHAVEN_MAPS = ("Diffuse", "nor_gl", "Rough", "AO", "Displacement")
+
+
+def list_cc0_items(session: requests.Session, src: dict[str, Any]) -> list[str]:
+    """Return asset IDs for a CC0 library source, most popular first."""
+    provider, max_items = src["provider"], int(src["max_items"])
+    if provider in ("polyhaven_hdris", "polyhaven_textures"):
+        kind = provider.split("_")[1]
+        data = http_get_with_retry(session, f"https://api.polyhaven.com/assets?t={kind}", timeout=(20, 60)).json()
+        ids = sorted(data, key=lambda i: (-int(data[i].get("download_count") or 0), i))
+        return ids[:max_items]
+    if provider == "ambientcg_materials":
+        url = (
+            "https://ambientcg.com/api/v3/assets?type=material&technique=surface-photogrammetry"
+            f"&sort=popular&limit={min(max_items, 500)}"
+        )
+        data = http_get_with_retry(session, url, timeout=(20, 60)).json()
+        rows = data if isinstance(data, list) else data.get("assets") or []
+        return [str(r["id"]) for r in rows if isinstance(r, dict) and r.get("id")][:max_items]
+    raise RuntimeError(f"unsupported_provider:{provider}")
+
+
+def cc0_item_files(session: requests.Session, src: dict[str, Any], item_id: str) -> list[tuple[str, str]]:
+    """Return (archive_path, url) pairs for one asset."""
+    provider, res = src["provider"], src["resolution"]
+    if provider == "ambientcg_materials":
+        name = f"{item_id}_{res}.zip"
+        return [(name, f"https://ambientcg.com/get?file={name}")]
+    info = http_get_with_retry(session, f"https://api.polyhaven.com/files/{item_id}", timeout=(20, 60)).json()
+    if provider == "polyhaven_hdris":
+        entry = ((info.get("hdri") or {}).get(res) or {}).get("hdr") or {}
+        url = entry.get("url")
+        return [(f"{item_id}_{res}.hdr", url)] if url else []
+    pairs: list[tuple[str, str]] = []
+    for map_name in POLYHAVEN_MAPS:
+        entry = ((info.get(map_name) or {}).get(res) or {}).get("jpg") or {}
+        if entry.get("url"):
+            pairs.append((f"{item_id}/{Path(entry['url']).name}", entry["url"]))
+    return pairs
+
+
+def run_cc0_library(
+    session: requests.Session,
+    src: dict[str, Any],
+    tag: str,
+    existing: set[str],
+    _chunk_limit: int,
+) -> dict[str, Any]:
+    """Download popular CC0 assets in fixed-size groups so reruns resume cleanly."""
+    prefix = src["archive_prefix"]
+    per_chunk = int(src["items_per_chunk"])
+    ids = list_cc0_items(session, src)
+    if not ids:
+        raise RuntimeError("no_assets_listed")
+    groups = [ids[i:i + per_chunk] for i in range(0, len(ids), per_chunk)]
+    names = [chunk_archive_name(prefix, i, len(groups)) for i in range(1, len(groups) + 1)]
+    log(f"  {len(ids)} CC0 assets across {len(groups)} zip chunk(s)")
+
+    tmp_file = WORK_DIR / f"_cc0_{uuid.uuid4().hex}"
+    if DRY_RUN:
+        # Fetch one real asset so a dry run proves the API and URL shapes work.
+        probe = cc0_item_files(session, src, ids[0])
+        if not probe:
+            raise RuntimeError(f"probe_found_no_files:{ids[0]}")
+        try:
+            size = download_url_to_file(session, probe[0][1], tmp_file)
+            with open(tmp_file, "rb") as f:
+                head = f.read(2)
+            if head == b"<!" or size < 1000:
+                raise RuntimeError(f"probe_not_an_asset:{probe[0][0]}")
+            log(f"  probe OK: {probe[0][0]} ({size / 1048576:.1f} MB)")
+        finally:
+            tmp_file.unlink(missing_ok=True)
+        return {"status": "dry_run", "file_count": len(ids), "chunks": names}
+
+    done: list[str] = []
+    downloaded = 0
+    failed = 0
+    for name, group in zip(names, groups):
+        if name in existing:
+            log(f"  SKIP (already in release): {name}")
+            done.append(name)
+            continue
+        zip_path = WORK_DIR / name
+        count = 0
+        try:
+            with zipfile.ZipFile(zip_path, mode="w", allowZip64=True) as zf:
+                for item_id in group:
+                    try:
+                        files = cc0_item_files(session, src, item_id)
+                        if not files:
+                            raise RuntimeError("no_files_at_resolution")
+                        for arc_rel, url in files:
+                            download_url_to_file(session, url, tmp_file)
+                            write_zip_entry(zf, arc_rel, tmp_file)
+                            tmp_file.unlink(missing_ok=True)
+                        count += 1
+                    except Exception as exc:
+                        failed += 1
+                        tmp_file.unlink(missing_ok=True)
+                        log(f"    WARN {item_id}: {str(exc)[:100]}")
+            if count:
+                upload_asset(tag, zip_path)
+                existing.add(name)
+                done.append(name)
+                downloaded += count
+                log(f"  OK {name} ({zip_path.stat().st_size / 1048576:.1f} MB, assets={count})")
+        finally:
+            tmp_file.unlink(missing_ok=True)
+            zip_path.unlink(missing_ok=True)
+
+    return {"status": "uploaded" if done else "empty", "file_count": downloaded, "failed_files": failed, "chunks": done}
+
+
 def build_sources_md(results: list[dict[str, Any]], manual_only: list[dict[str, Any]], tag: str) -> str:
     lines = [
         f"# Free 3D Models & Mocap — Sources & Licenses (`{tag}`)",
@@ -844,6 +958,8 @@ def main() -> None:
                 outcome = run_blendkit_search(session, src, tag, existing, chunk_limit)
             elif stype == "sketchfab_search":
                 outcome = run_sketchfab_search(session, src, tag, existing, chunk_limit)
+            elif stype == "cc0_library":
+                outcome = run_cc0_library(session, src, tag, existing, chunk_limit)
             else:
                 raise RuntimeError(f"unsupported_type:{stype}")
 

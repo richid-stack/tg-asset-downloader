@@ -14,9 +14,21 @@
       "attribution": "Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, MIT License; Gonzalez-Franco et al. 2020",
       "type": "hf_dataset",
       "hf_repo": "codepawl/rocketbox-avatars-glb",
-      "subdirs": ["engine", "collision"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine",
+        "collision"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "01_rocketbox_avatars_engine_mit",
       "notes": "115 rigged humans (business, police, fire, military, construction, medical, pilots, sports, adults, children) + farm animals. Shared Bip01 skeleton + 175 face blendshapes."
     },
@@ -31,9 +43,21 @@
       "attribution": "Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, MIT License; Gonzalez-Franco et al. 2020",
       "type": "hf_dataset",
       "hf_repo": "codepawl/rocketbox-motions-glb",
-      "subdirs": ["engine", "skeleton"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine",
+        "skeleton"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "02_rocketbox_motions_engine_mit",
       "notes": "19 groups, 183,104 frames (1.7 hrs): idle, talk, laugh, phone, sit chair/table, drink, documents, hold bag, crouch, dancing, knock/try door, wave."
     },
@@ -48,9 +72,24 @@
       "attribution": "hhtools Parkour Mocap by YaojieShen (Apache-2.0)",
       "type": "hf_dataset",
       "hf_repo": "codepawl/parkour-mocap-glb",
-      "subdirs": ["character", "motion", "skeleton", "terrain", "engine"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "character",
+        "motion",
+        "skeleton",
+        "terrain",
+        "engine"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "02_parkour_mocap_apache2",
       "notes": "98 vault/climb/parkour mocap clips at 60 fps with obstacles and animation-only GLB files."
     },
@@ -65,9 +104,20 @@
       "attribution": "The 100STYLE Dataset - Ian Mason (CC BY 4.0)",
       "type": "hf_dataset",
       "hf_repo": "codepawl/100style-glb",
-      "subdirs": ["skeleton"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "skeleton"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "02_100style_skeleton_cc_by_4",
       "notes": "100 styles (neutral, proud, angry, depressed, old, drunk, limping, zombie, etc.) with root motion on 23-joint skeleton (1.57 GB)."
     },
@@ -115,9 +165,20 @@
       "attribution": "RoboCasa365 (CC BY 4.0) via codepawl/robocasa365-glb",
       "type": "hf_dataset",
       "hf_repo": "codepawl/robocasa365-glb",
-      "subdirs": ["engine"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "03_robocasa365_engine_cc_by_4",
       "notes": "1.37 GB articulated kitchen & household objects, no meshopt compression."
     },
@@ -132,9 +193,20 @@
       "attribution": "Google Research - Scanned Objects (CC BY 4.0) via codepawl/scanned-objects-glb",
       "type": "hf_dataset",
       "hf_repo": "codepawl/scanned-objects-glb",
-      "subdirs": ["engine"],
-      "root_files": ["README.md", "metadata.jsonl", "collision_hulls.json"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine"
+      ],
+      "root_files": [
+        "README.md",
+        "metadata.jsonl",
+        "collision_hulls.json"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "03_google_scanned_objects_cc_by_4",
       "notes": "Real photogrammetry-scanned household items with collision hulls metadata."
     },
@@ -149,19 +221,81 @@
       "attribution": "NVIDIA SimReady Assets (CC BY 4.0) via codepawl/simready-glb",
       "type": "hf_dataset",
       "hf_repo": "codepawl/simready-glb",
-      "subdirs": ["engine"],
-      "root_files": ["README.md", "metadata.jsonl", "manifest.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine"
+      ],
+      "root_files": [
+        "README.md",
+        "metadata.jsonl",
+        "manifest.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "metadata_filter": {
-        "fields": ["asset", "category"],
+        "fields": [
+          "asset",
+          "category"
+        ],
         "keywords": [
-          "warehouse", "pallet", "crate", "barrel", "drum", "container", "rack", "shelf",
-          "shelving", "forklift", "cart", "trolley", "dolly", "toolbox", "cabinet", "locker",
-          "bench", "table", "chair", "sofa", "desk", "door", "gate", "fence", "barrier",
-          "cone", "sign", "lamp", "light", "extinguisher", "compressor", "generator",
-          "engine", "pump", "pipe", "valve", "tank", "bin", "dumpster", "trash", "box",
-          "appliance", "fridge", "refrigerator", "washer", "dryer", "stove", "oven",
-          "microwave", "monitor", "computer", "tv", "camera", "airSystem", "ladder"
+          "warehouse",
+          "pallet",
+          "crate",
+          "barrel",
+          "drum",
+          "container",
+          "rack",
+          "shelf",
+          "shelving",
+          "forklift",
+          "cart",
+          "trolley",
+          "dolly",
+          "toolbox",
+          "cabinet",
+          "locker",
+          "bench",
+          "table",
+          "chair",
+          "sofa",
+          "desk",
+          "door",
+          "gate",
+          "fence",
+          "barrier",
+          "cone",
+          "sign",
+          "lamp",
+          "light",
+          "extinguisher",
+          "compressor",
+          "generator",
+          "engine",
+          "pump",
+          "pipe",
+          "valve",
+          "tank",
+          "bin",
+          "dumpster",
+          "trash",
+          "box",
+          "appliance",
+          "fridge",
+          "refrigerator",
+          "washer",
+          "dryer",
+          "stove",
+          "oven",
+          "microwave",
+          "monitor",
+          "computer",
+          "tv",
+          "camera",
+          "airSystem",
+          "ladder"
         ],
         "max_items": 800
       },
@@ -179,9 +313,22 @@
       "attribution": "MLIT Project PLATEAU (Japan) via codepawl/plateau-city-glb (CC BY 4.0)",
       "type": "hf_dataset",
       "hf_repo": "codepawl/plateau-city-glb",
-      "subdirs": ["engine", "collision"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl", "tiles.json"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine",
+        "collision"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl",
+        "tiles.json"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "archive_prefix": "05_plateau_city_tiles_cc_by_4",
       "notes": "3.80 GB engine GLBs + 1.24 GB collision hulls of real-world urban districts."
     },
@@ -196,23 +343,103 @@
       "attribution": "Individual Sketchfab authors listed in LICENSES.md and metadata.jsonl (via codepawl/objaverse-clean-glb)",
       "type": "hf_dataset",
       "hf_repo": "codepawl/objaverse-clean-glb",
-      "subdirs": ["engine", "collision"],
-      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
-      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "subdirs": [
+        "engine",
+        "collision"
+      ],
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md"
+      ],
       "metadata_filter": {
-        "fields": ["title", "category", "kind"],
-        "keywords": [
-          "car", "truck", "pickup", "suv", "van", "bus", "sedan", "taxi", "police",
-          "ambulance", "motorcycle", "vehicle", "jeep", "helicopter", "boat",
-          "warehouse", "factory", "building", "house", "apartment", "shack", "shed",
-          "garage", "hangar", "abandoned", "ruin", "industrial", "bridge", "wall",
-          "pistol", "rifle", "shotgun", "ak", "glock", "gun", "weapon", "knife", "ammo",
-          "grenade", "crate", "barrel", "container", "dumpster", "forklift", "generator",
-          "sofa", "bed", "chair", "table", "cabinet", "shelf", "desk", "lamp", "locker",
-          "street", "barrier", "hydrant", "bench", "streetlight", "trash", "debris",
-          "rock", "tree", "human", "soldier", "character", "guard", "civilian"
+        "fields": [
+          "title",
+          "category",
+          "kind"
         ],
-        "licenses": ["CC0-1.0", "CC-BY-4.0", "CC0", "CC BY 4.0"],
+        "keywords": [
+          "car",
+          "truck",
+          "pickup",
+          "suv",
+          "van",
+          "bus",
+          "sedan",
+          "taxi",
+          "police",
+          "ambulance",
+          "motorcycle",
+          "vehicle",
+          "jeep",
+          "helicopter",
+          "boat",
+          "warehouse",
+          "factory",
+          "building",
+          "house",
+          "apartment",
+          "shack",
+          "shed",
+          "garage",
+          "hangar",
+          "abandoned",
+          "ruin",
+          "industrial",
+          "bridge",
+          "wall",
+          "pistol",
+          "rifle",
+          "shotgun",
+          "ak",
+          "glock",
+          "gun",
+          "weapon",
+          "knife",
+          "ammo",
+          "grenade",
+          "crate",
+          "barrel",
+          "container",
+          "dumpster",
+          "forklift",
+          "generator",
+          "sofa",
+          "bed",
+          "chair",
+          "table",
+          "cabinet",
+          "shelf",
+          "desk",
+          "lamp",
+          "locker",
+          "street",
+          "barrier",
+          "hydrant",
+          "bench",
+          "streetlight",
+          "trash",
+          "debris",
+          "rock",
+          "tree",
+          "human",
+          "soldier",
+          "character",
+          "guard",
+          "civilian"
+        ],
+        "licenses": [
+          "CC0-1.0",
+          "CC-BY-4.0",
+          "CC0",
+          "CC BY 4.0"
+        ],
         "sort_by": "quality_score",
         "max_items": 600,
         "max_file_bytes": 120000000
@@ -243,8 +470,16 @@
         "realistic human character"
       ],
       "per_query": 12,
-      "file_type_preference": ["gltf_godot", "gltf", "blend"],
-      "allowed_licenses": ["royalty_free", "cc_zero", "cc0"],
+      "file_type_preference": [
+        "gltf_godot",
+        "gltf",
+        "blend"
+      ],
+      "allowed_licenses": [
+        "royalty_free",
+        "cc_zero",
+        "cc0"
+      ],
       "archive_prefix": "06_blendkit_free_curated",
       "notes": "Polite API pull from blendkit.com (free assets only, prefers gltf_godot -> gltf -> blend)."
     },
@@ -273,6 +508,78 @@
       "max_archive_bytes": 150000000,
       "archive_prefix": "06_sketchfab_api_curated_cc",
       "notes": "Skips cleanly when SKETCHFAB_API_TOKEN secret is not configured."
+    },
+    {
+      "id": "cmu-mocap-skeleton",
+      "name": "CMU motion capture as GLB (bare skeleton)",
+      "wave": "wave1",
+      "category": "MOCAP",
+      "license": "LicenseRef-CMU-Mocap (commercial use OK; do not resell the motion data)",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "attribution": "mocap.cs.cmu.edu, funded by NSF EIA-0196217; GLB conversion by codepawl",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/cmu-mocap-glb",
+      "subdirs": [
+        "skeleton"
+      ],
+      "include_extensions": [
+        ".glb"
+      ],
+      "root_files": [
+        "metadata.jsonl",
+        "LICENSES.md",
+        "README.md"
+      ],
+      "archive_prefix": "04_cmu_mocap_glb_skeleton"
+    },
+    {
+      "wave": "wave2",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "id": "polyhaven-hdris",
+      "name": "Poly Haven HDRI skies (4k, top 200)",
+      "category": "HDRI",
+      "attribution": "Poly Haven - CC0",
+      "type": "cc0_library",
+      "provider": "polyhaven_hdris",
+      "resolution": "4k",
+      "max_items": 200,
+      "items_per_chunk": 40,
+      "archive_prefix": "04_polyhaven_hdris_4k_cc0"
+    },
+    {
+      "wave": "wave2",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "id": "polyhaven-textures",
+      "name": "Poly Haven scanned textures (2k, top 300)",
+      "category": "PBR_MATERIALS",
+      "attribution": "Poly Haven - CC0",
+      "type": "cc0_library",
+      "provider": "polyhaven_textures",
+      "resolution": "2k",
+      "max_items": 300,
+      "items_per_chunk": 40,
+      "archive_prefix": "04_polyhaven_textures_2k_cc0"
+    },
+    {
+      "wave": "wave2",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "id": "ambientcg-photoscans",
+      "name": "ambientCG photogrammetry materials (2K, top 300)",
+      "category": "PBR_MATERIALS",
+      "attribution": "ambientCG - CC0",
+      "type": "cc0_library",
+      "provider": "ambientcg_materials",
+      "resolution": "2K-JPG",
+      "max_items": 300,
+      "items_per_chunk": 40,
+      "archive_prefix": "04_ambientcg_photoscans_2k_cc0"
     }
   ],
   "manual_only": [
