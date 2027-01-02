@@ -60,7 +60,7 @@ class TestCatalogValidation(unittest.TestCase):
         self.assertEqual(data["schema_version"], 1)
         ids = [s["id"] for s in data["sources"]]
         self.assertEqual(len(ids), len(set(ids)), "Duplicate source IDs in free_models.json")
-        supported = {"hf_dataset", "polyhaven_models", "freegameui_kits", "blendkit_search", "sketchfab_search"}
+        supported = {"hf_dataset", "polyhaven_models", "freegameui_kits", "blendkit_search", "sketchfab_search", "cc0_library"}
         for s in data["sources"]:
             self.assertIn(s["type"], supported)
             self.assertIn(s["wave"], {"wave1", "wave2", "wave3"})
