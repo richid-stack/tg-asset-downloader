@@ -580,6 +580,79 @@
       "max_items": 300,
       "items_per_chunk": 40,
       "archive_prefix": "04_ambientcg_photoscans_2k_cc0"
+    },
+    {
+      "wave": "wave3",
+      "commercial_ok": true,
+      "type": "hf_dataset",
+      "subdirs": [
+        "engine"
+      ],
+      "id": "abo-furniture",
+      "name": "Amazon Berkeley Objects: furniture and room props",
+      "category": "03_PROPS",
+      "license": "CC-BY-4.0",
+      "attribution_required": true,
+      "attribution": "3D models by Amazon.com, Amazon Berkeley Objects dataset, CC BY 4.0; GLB conversion by codepawl",
+      "hf_repo": "codepawl/abo-glb",
+      "root_files": [
+        "LICENSE-CC-BY-4.0.txt",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "include_extensions": [
+        ".glb",
+        ".json",
+        ".jsonl",
+        ".md",
+        ".txt"
+      ],
+      "metadata_filter": {
+        "fields": [
+          "product_type"
+        ],
+        "keywords": [
+          "chair",
+          "table",
+          "sofa",
+          "lamp",
+          "desk",
+          "stool",
+          "shelf",
+          "cabinet",
+          "bed",
+          "bench",
+          "ottoman",
+          "rug",
+          "mirror",
+          "clock",
+          "vase",
+          "home furniture"
+        ],
+        "max_items": 800
+      },
+      "archive_prefix": "03_abo_furniture_cc_by_4"
+    },
+    {
+      "wave": "wave3",
+      "commercial_ok": true,
+      "type": "hf_dataset",
+      "subdirs": [
+        "engine"
+      ],
+      "id": "sign-language-hands",
+      "name": "Sign Language Mocap (full finger animation)",
+      "category": "02_MOCAP_HANDS",
+      "license": "CC0-1.0",
+      "attribution_required": false,
+      "attribution": "Studio Galt Sign Language Mocap Archive (CC0); GLB conversion by codepawl",
+      "hf_repo": "codepawl/sign-language-mocap-glb",
+      "root_files": [
+        "LICENSES.md",
+        "README.md",
+        "metadata.jsonl"
+      ],
+      "archive_prefix": "02_sign_language_hands_cc0"
     }
   ],
   "manual_only": [

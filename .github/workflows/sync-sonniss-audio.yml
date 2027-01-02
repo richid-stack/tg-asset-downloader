@@ -1,0 +1,38 @@
+name: Sync Sonniss GDC Audio
+
+# Official Sonniss downloads into the PRIVATE vault. The licence allows use in
+# games but not re-sharing the sound files, so never make them public.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+      REPO: richid-stack/tg-asset-vault
+      TAG: sonniss-gdc2024
+    steps:
+      - name: Download, split and upload
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 || gh release create "$TAG" -R "$REPO" \
+            --title "Sonniss GDC 2024 audio" \
+            --notes "Licence: https://sonniss.com/gdc-bundle-license/ . Rejoin parts with: cat name.zip.part* > name.zip"
+          cd "$RUNNER_TEMP"
+          for i in 1 2 3 4 5 6 7 8 9; do
+            f="Sonniss.com-GDC2024-GameAudioBundle${i}of9.zip"
+            if gh release view "$TAG" -R "$REPO" --json assets --jq '.assets[].name' | grep -qx "$f.done"; then
+              echo "skip $f"; continue
+            fi
+            curl -fSL --retry 5 -o "$f" "https://downloads.sonniss.com/$f"
+            split -b 1900M -d "$f" "$f.part"
+            rm "$f"
+            for p in "$f".part*; do gh release upload "$TAG" "$p" -R "$REPO" --clobber; rm "$p"; done
+            echo ok > "$f.done"; gh release upload "$TAG" "$f.done" -R "$REPO" --clobber; rm "$f.done"
+            echo "done $f"
+          done
