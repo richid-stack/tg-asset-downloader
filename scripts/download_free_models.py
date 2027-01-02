@@ -232,6 +232,39 @@ def upload_asset(tag: str, file_path: Path) -> None:
     raise RuntimeError(f"Upload failed for {file_path.name}")
 
 
+MAX_ASSET_BYTES = 1_800_000_000  # GitHub rejects release assets of 2 GiB or more
+
+
+def upload_zip(tag: str, zip_path: Path, limit: int = MAX_ASSET_BYTES) -> list[str]:
+    """Upload a zip, repacking it into valid smaller zips if it is too large.
+
+    part01 goes up last, so finding it in a release means every part is there.
+    """
+    if zip_path.stat().st_size <= limit:
+        upload_asset(tag, zip_path)
+        return [zip_path.name]
+    with zipfile.ZipFile(zip_path) as src:
+        groups: list[list[zipfile.ZipInfo]] = [[]]
+        size = 0
+        for info in src.infolist():
+            if groups[-1] and size + info.compress_size > limit:
+                groups.append([])
+                size = 0
+            groups[-1].append(info)
+            size += info.compress_size
+        names: list[str] = []
+        for n in reversed(range(1, len(groups) + 1)):
+            part = zip_path.with_name(f"{zip_path.stem}_part{n:02d}.zip")
+            with zipfile.ZipFile(part, "w", allowZip64=True) as out:
+                for info in groups[n - 1]:
+                    with src.open(info) as r, out.open(info, "w", force_zip64=True) as w:
+                        shutil.copyfileobj(r, w, 1024 * 1024)
+            upload_asset(tag, part)
+            part.unlink()
+            names.insert(0, part.name)
+    return names
+
+
 def http_get_with_retry(
     session: requests.Session,
     url: str,
@@ -585,7 +618,7 @@ def run_blendkit_search(
 ) -> dict[str, Any]:
     prefix = src["archive_prefix"]
     arc_name = f"{prefix}.zip"
-    if arc_name in existing:
+    if arc_name in existing or f"{prefix}_part01.zip" in existing:
         log(f"  SKIP (already in release): {arc_name}")
         return {"status": "skipped_existing", "chunks": [arc_name]}
 
@@ -673,9 +706,9 @@ def run_blendkit_search(
         if downloaded == 0:
             zip_path.unlink(missing_ok=True)
             return {"status": "empty", "file_count": 0, "failed_files": failed, "chunks": []}
-        upload_asset(tag, zip_path)
+        names = upload_zip(tag, zip_path)
         log(f"  OK {arc_name} ({zip_path.stat().st_size / 1048576:.1f} MB, models={downloaded}, failed={failed})")
-        return {"status": "uploaded", "file_count": downloaded, "failed_files": failed, "chunks": [arc_name]}
+        return {"status": "uploaded", "file_count": downloaded, "failed_files": failed, "chunks": names}
     finally:
         tmp_file.unlink(missing_ok=True)
         zip_path.unlink(missing_ok=True)
@@ -690,7 +723,7 @@ def run_sketchfab_search(
 ) -> dict[str, Any]:
     prefix = src["archive_prefix"]
     arc_name = f"{prefix}.zip"
-    if arc_name in existing:
+    if arc_name in existing or f"{prefix}_part01.zip" in existing:
         log(f"  SKIP (already in release): {arc_name}")
         return {"status": "skipped_existing", "chunks": [arc_name]}
 
@@ -767,9 +800,9 @@ def run_sketchfab_search(
         if downloaded == 0:
             zip_path.unlink(missing_ok=True)
             return {"status": "empty", "file_count": 0, "failed_files": failed, "chunks": []}
-        upload_asset(tag, zip_path)
+        names = upload_zip(tag, zip_path)
         log(f"  OK {arc_name} ({zip_path.stat().st_size / 1048576:.1f} MB, models={downloaded}, failed={failed})")
-        return {"status": "uploaded", "file_count": downloaded, "failed_files": failed, "chunks": [arc_name]}
+        return {"status": "uploaded", "file_count": downloaded, "failed_files": failed, "chunks": names}
     finally:
         tmp_file.unlink(missing_ok=True)
         zip_path.unlink(missing_ok=True)
