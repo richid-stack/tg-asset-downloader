@@ -896,7 +896,7 @@ def build_sources_md(results: list[dict[str, Any]], manual_only: list[dict[str, 
             chunks += f" (+{len(r['chunks']) - 4} more)"
         lines.append(
             f"| {r['name']} | `{r.get('wave', '')}` | `{r['category']}` | "
-            f"`{r['license']}` | {comm} | `{r['status']}` | {chunks} |"
+            f"`{r['license']}` | {comm} | `{r.get('status', 'not_run')}` | {chunks} |"
         )
     lines += [
         "",
