@@ -247,6 +247,9 @@ def upload_zip(tag: str, zip_path: Path, limit: int = MAX_ASSET_BYTES) -> list[s
         groups: list[list[zipfile.ZipInfo]] = [[]]
         size = 0
         for info in src.infolist():
+            if info.compress_size > limit:
+                log(f"    WARN skipped, too large for one release asset: {info.filename} ({info.compress_size >> 20} MB)")
+                continue
             if groups[-1] and size + info.compress_size > limit:
                 groups.append([])
                 size = 0
