@@ -1,0 +1,34 @@
+name: Sync BONES-SEED Action Mocap
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check access and count matching clips without uploading"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-bones-seed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download action subset into the private vault
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          TARGET_REPO: ${{ vars.TARGET_REPO || 'richid-stack/tg-asset-vault' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: python scripts/download_bones_seed.py
