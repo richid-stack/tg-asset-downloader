@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "default_release_tag": "free-models-2027-01",
+  "chunk_limit_bytes": 1730150400,
+  "sources": [
+    {
+      "id": "rocketbox-avatars-engine",
+      "wave": "wave1",
+      "name": "Microsoft Rocketbox Avatars (140 rigged humans & animals, 175 face blendshapes, Godot/Blender/UE GLB)",
+      "category": "01_CHARACTERS_REALISTIC",
+      "license": "MIT",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, MIT License; Gonzalez-Franco et al. 2020",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/rocketbox-avatars-glb",
+      "subdirs": ["engine", "collision"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "01_rocketbox_avatars_engine_mit",
+      "notes": "115 rigged humans (business, police, fire, military, construction, medical, pilots, sports, adults, children) + farm animals. Shared Bip01 skeleton + 175 face blendshapes."
+    },
+    {
+      "id": "rocketbox-motions-engine",
+      "wave": "wave1",
+      "name": "Microsoft Rocketbox Motions (326 NPC mocap clips, 30 fps, zero retargeting on Rocketbox)",
+      "category": "02_MOCAP_REALISTIC",
+      "license": "MIT",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), Copyright (c) 2020 Microsoft, MIT License; Gonzalez-Franco et al. 2020",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/rocketbox-motions-glb",
+      "subdirs": ["engine", "skeleton"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "02_rocketbox_motions_engine_mit",
+      "notes": "19 groups, 183,104 frames (1.7 hrs): idle, talk, laugh, phone, sit chair/table, drink, documents, hold bag, crouch, dancing, knock/try door, wave."
+    },
+    {
+      "id": "parkour-mocap-engine",
+      "wave": "wave1",
+      "name": "Parkour Motion Capture with Obstacles (98 clips, 60 fps, Apache-2.0)",
+      "category": "02_MOCAP_REALISTIC",
+      "license": "Apache-2.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "hhtools Parkour Mocap by YaojieShen (Apache-2.0)",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/parkour-mocap-glb",
+      "subdirs": ["character", "motion", "skeleton", "terrain", "engine"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "02_parkour_mocap_apache2",
+      "notes": "98 vault/climb/parkour mocap clips at 60 fps with obstacles and animation-only GLB files."
+    },
+    {
+      "id": "100style-mocap-skeleton",
+      "wave": "wave1",
+      "name": "100STYLE Locomotion Mocap (810 clips, 18.8 hrs, 60 fps skeleton GLBs)",
+      "category": "02_MOCAP_REALISTIC",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "The 100STYLE Dataset - Ian Mason (CC BY 4.0)",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/100style-glb",
+      "subdirs": ["skeleton"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "02_100style_skeleton_cc_by_4",
+      "notes": "100 styles (neutral, proud, angry, depressed, old, drunk, limping, zombie, etc.) with root motion on 23-joint skeleton (1.57 GB)."
+    },
+    {
+      "id": "polyhaven-pbr-models",
+      "wave": "wave2",
+      "name": "Poly Haven PBR 3D Models (522 CC0 photorealistic props/furniture/nature)",
+      "category": "03_PROPS_PBR_SCANS",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "attribution": "Poly Haven (https://polyhaven.com) - CC0 (API credit appreciated)",
+      "type": "polyhaven_models",
+      "resolution": "2k",
+      "max_items": 550,
+      "archive_prefix": "03_polyhaven_models_2k_cc0",
+      "notes": "All Poly Haven CC0 models as self-contained glTF 2.0 + textures + .bin folders."
+    },
+    {
+      "id": "freegameui-cc0-kits",
+      "wave": "wave2",
+      "name": "FreeGameUI CC0 Realistic Building, Vehicle & Prop Kits (GLB)",
+      "category": "04_BUILDINGS_INDUSTRIAL",
+      "license": "CC0-1.0",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "freegameui_kits",
+      "listing_urls": [
+        "https://3d.freegameui.net/en/models/style/realistic",
+        "https://3d.freegameui.net/en/models/category/buildings",
+        "https://3d.freegameui.net/en/models/category/vehicles"
+      ],
+      "max_kits": 80,
+      "archive_prefix": "04_freegameui_kits_cc0",
+      "notes": "Direct no-auth CC0 GLB downloads (HVAC, water tanks, fire escapes, balcony stairs, gates, windows/doors, signage, vehicles)."
+    },
+    {
+      "id": "robocasa365-engine",
+      "wave": "wave2",
+      "name": "RoboCasa365 Realistic Kitchens & Articulated Household Objects (GLB)",
+      "category": "03_PROPS_PBR_SCANS",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "RoboCasa365 (CC BY 4.0) via codepawl/robocasa365-glb",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/robocasa365-glb",
+      "subdirs": ["engine"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "03_robocasa365_engine_cc_by_4",
+      "notes": "1.37 GB articulated kitchen & household objects, no meshopt compression."
+    },
+    {
+      "id": "scanned-objects-engine",
+      "wave": "wave2",
+      "name": "Google Scanned Objects (1,033 photogrammetry household scans, GLB)",
+      "category": "03_PROPS_PBR_SCANS",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Google Research - Scanned Objects (CC BY 4.0) via codepawl/scanned-objects-glb",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/scanned-objects-glb",
+      "subdirs": ["engine"],
+      "root_files": ["README.md", "metadata.jsonl", "collision_hulls.json"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "03_google_scanned_objects_cc_by_4",
+      "notes": "Real photogrammetry-scanned household items with collision hulls metadata."
+    },
+    {
+      "id": "simready-curated-industrial",
+      "wave": "wave2",
+      "name": "NVIDIA SimReady Curated Industrial, Warehouse, Appliances & Props (GLB)",
+      "category": "04_BUILDINGS_INDUSTRIAL",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "NVIDIA SimReady Assets (CC BY 4.0) via codepawl/simready-glb",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/simready-glb",
+      "subdirs": ["engine"],
+      "root_files": ["README.md", "metadata.jsonl", "manifest.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "metadata_filter": {
+        "fields": ["asset", "category"],
+        "keywords": [
+          "warehouse", "pallet", "crate", "barrel", "drum", "container", "rack", "shelf",
+          "shelving", "forklift", "cart", "trolley", "dolly", "toolbox", "cabinet", "locker",
+          "bench", "table", "chair", "sofa", "desk", "door", "gate", "fence", "barrier",
+          "cone", "sign", "lamp", "light", "extinguisher", "compressor", "generator",
+          "engine", "pump", "pipe", "valve", "tank", "bin", "dumpster", "trash", "box",
+          "appliance", "fridge", "refrigerator", "washer", "dryer", "stove", "oven",
+          "microwave", "monitor", "computer", "tv", "camera", "airSystem", "ladder"
+        ],
+        "max_items": 800
+      },
+      "archive_prefix": "04_simready_industrial_props_cc_by_4",
+      "notes": "Filtered production-grade SimReady GLBs (no meshopt, JPEG textures, physics rigid-body metadata intact)."
+    },
+    {
+      "id": "plateau-city-buildings",
+      "wave": "wave3",
+      "name": "MLIT Project PLATEAU Real-World City Building Tiles (GLB + collision)",
+      "category": "05_BUILDINGS_CITY_TILES",
+      "license": "CC-BY-4.0",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "MLIT Project PLATEAU (Japan) via codepawl/plateau-city-glb (CC BY 4.0)",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/plateau-city-glb",
+      "subdirs": ["engine", "collision"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl", "tiles.json"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "archive_prefix": "05_plateau_city_tiles_cc_by_4",
+      "notes": "3.80 GB engine GLBs + 1.24 GB collision hulls of real-world urban districts."
+    },
+    {
+      "id": "objaverse-clean-curated",
+      "wave": "wave3",
+      "name": "Objaverse Clean (Top-ranked Sketchfab CC0/CC-BY Cars, Buildings, Weapons, Props)",
+      "category": "06_VEHICLES_WEAPONS_MISC",
+      "license": "CC0-1.0 / CC-BY-4.0 (per model)",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Individual Sketchfab authors listed in LICENSES.md and metadata.jsonl (via codepawl/objaverse-clean-glb)",
+      "type": "hf_dataset",
+      "hf_repo": "codepawl/objaverse-clean-glb",
+      "subdirs": ["engine", "collision"],
+      "root_files": ["LICENSES.md", "README.md", "metadata.jsonl"],
+      "include_extensions": [".glb", ".json", ".jsonl", ".md"],
+      "metadata_filter": {
+        "fields": ["title", "category", "kind"],
+        "keywords": [
+          "car", "truck", "pickup", "suv", "van", "bus", "sedan", "taxi", "police",
+          "ambulance", "motorcycle", "vehicle", "jeep", "helicopter", "boat",
+          "warehouse", "factory", "building", "house", "apartment", "shack", "shed",
+          "garage", "hangar", "abandoned", "ruin", "industrial", "bridge", "wall",
+          "pistol", "rifle", "shotgun", "ak", "glock", "gun", "weapon", "knife", "ammo",
+          "grenade", "crate", "barrel", "container", "dumpster", "forklift", "generator",
+          "sofa", "bed", "chair", "table", "cabinet", "shelf", "desk", "lamp", "locker",
+          "street", "barrier", "hydrant", "bench", "streetlight", "trash", "debris",
+          "rock", "tree", "human", "soldier", "character", "guard", "civilian"
+        ],
+        "licenses": ["CC0-1.0", "CC-BY-4.0", "CC0", "CC BY 4.0"],
+        "sort_by": "quality_score",
+        "max_items": 600,
+        "max_file_bytes": 120000000
+      },
+      "archive_prefix": "06_objaverse_clean_curated_cc",
+      "notes": "Top 600 quality-ranked CC0/CC-BY Sketchfab models (vehicles, buildings, weapons, industrial, furniture, street props, characters) with no Sketchfab login required."
+    },
+    {
+      "id": "blendkit-free-curated",
+      "wave": "wave3",
+      "optional_flag": "include_blendkit",
+      "name": "Blendkit (formerly BlenderKit) Free Curated Models (cars, warehouses, buildings, props, weapons)",
+      "category": "06_VEHICLES_WEAPONS_MISC",
+      "license": "Royalty Free / CC0 (per model, check metadata)",
+      "commercial_ok": true,
+      "attribution_required": false,
+      "type": "blendkit_search",
+      "queries": [
+        "realistic car",
+        "pickup truck suv",
+        "abandoned warehouse",
+        "industrial building factory",
+        "realistic house exterior",
+        "realistic sofa furniture",
+        "industrial barrel crate prop",
+        "street lamp barrier urban",
+        "pistol rifle weapon",
+        "realistic human character"
+      ],
+      "per_query": 12,
+      "file_type_preference": ["gltf_godot", "gltf", "blend"],
+      "allowed_licenses": ["royalty_free", "cc_zero", "cc0"],
+      "archive_prefix": "06_blendkit_free_curated",
+      "notes": "Polite API pull from blendkit.com (free assets only, prefers gltf_godot -> gltf -> blend)."
+    },
+    {
+      "id": "sketchfab-api-curated",
+      "wave": "wave3",
+      "optional_flag": "include_sketchfab_api",
+      "requires_env": "SKETCHFAB_API_TOKEN",
+      "name": "Sketchfab API v3 Curated CC0/CC-BY Downloads (requires SKETCHFAB_API_TOKEN secret)",
+      "category": "06_VEHICLES_WEAPONS_MISC",
+      "license": "CC0 / CC-BY (per model)",
+      "commercial_ok": true,
+      "attribution_required": true,
+      "attribution": "Individual Sketchfab authors saved in sketchfab_attributions.jsonl",
+      "type": "sketchfab_search",
+      "queries": [
+        "abandoned car scan",
+        "pickup truck pbr",
+        "abandoned warehouse scan",
+        "industrial machinery scan",
+        "realistic pistol pbr",
+        "scanned human casual"
+      ],
+      "per_query": 10,
+      "licenses": "cc0,by",
+      "max_archive_bytes": 150000000,
+      "archive_prefix": "06_sketchfab_api_curated_cc",
+      "notes": "Skips cleanly when SKETCHFAB_API_TOKEN secret is not configured."
+    }
+  ],
+  "manual_only": [
+    {
+      "name": "Quixel Megascans (~22,600 free scanned assets on Fab)",
+      "url": "https://www.fab.com/",
+      "reason": "Epic login required; see docs/MEGASCANS_AND_MANUAL_CHECKLIST.md for EXIVIZ claim script + StarksLabs/epic-fab CLI."
+    },
+    {
+      "name": "KitBash3D Free Kits (Mission to Minerva, Secrets of the Luminara, Neo City)",
+      "url": "https://kitbash3d.com/collections/free-3d-assets",
+      "reason": "Account / Cargo desktop app + Cloudflare."
+    },
+    {
+      "name": "Renderpeople Free 3D People (4K-8K scanned humans)",
+      "url": "https://renderpeople.com/free-3d-people/",
+      "reason": "Requires cart/account checkout (no public direct ZIP links)."
+    },
+    {
+      "name": "ArtStation Marketplace (Free section)",
+      "url": "https://www.artstation.com/marketplace/game-dev/assets?page=1&section=free",
+      "reason": "HTTP 403 / Cloudflare + login."
+    },
+    {
+      "name": "CGTrader Free Models",
+      "url": "https://www.cgtrader.com/free-3d-models",
+      "reason": "HTTP 202 bot challenge + login."
+    },
+    {
+      "name": "TurboSquid Free Models (incl. Green Industrial Shed 1603744)",
+      "url": "https://www.turbosquid.com/Search/3D-Models/free",
+      "reason": "HTTP 403 + login."
+    },
+    {
+      "name": "Unity Asset Store (incl. Abandoned Factory Lite 62597)",
+      "url": "https://assetstore.unity.com/packages/3d/props/industrial/abandoned-factory-lite-62597",
+      "reason": "Requires Unity account + Unity Hub / Package Manager."
+    },
+    {
+      "name": "Scan the World (MyMiniFactory)",
+      "url": "https://www.myminifactory.com/scantheworld/",
+      "reason": "HTTP 403."
+    },
+    {
+      "name": "3D Scan Store",
+      "url": "https://www.3dscanstore.com/",
+      "reason": "Cloudflare + store account checkout."
+    },
+    {
+      "name": "Reallusion Free Character Bases (5 rigged humans w/ 150+ face morphs)",
+      "url": "https://www.reallusion.com/character-creator/free-3d-character-base.html",
+      "reason": "Requires Reallusion account login."
+    }
+  ]
+}

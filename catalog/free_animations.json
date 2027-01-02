@@ -163,30 +163,6 @@
       "notes": "100+ actor mocap animations: general, combat, emotes, skating."
     },
     {
-      "id": "indie-forge-city-car",
-      "name": "Indie Forge Studio - Animated City Car (CC0 GLB)",
-      "category": "06_CHARACTERS_VEHICLES_PROPS",
-      "license": "CC0-1.0",
-      "commercial_ok": true,
-      "attribution_required": false,
-      "type": "playwright_direct_glb",
-      "url": "https://indieforgestudio.com/3d-assets/city-car-8e45/",
-      "filename": "06_indie_forge_city_car_cc0.glb",
-      "notes": "Animated doors, bonnet, boot, wheel-roll (CC0 GLB)."
-    },
-    {
-      "id": "indie-forge-compact-city-car",
-      "name": "Indie Forge Studio - Animated Compact City Car (CC0 GLB)",
-      "category": "06_CHARACTERS_VEHICLES_PROPS",
-      "license": "CC0-1.0",
-      "commercial_ok": true,
-      "attribution_required": false,
-      "type": "playwright_direct_glb",
-      "url": "https://indieforgestudio.com/3d-assets/compact-city-car/",
-      "filename": "06_indie_forge_compact_city_car_cc0.glb",
-      "notes": "Animated compact city car (doors, bonnet, wheel-roll, CC0 GLB)."
-    },
-    {
       "id": "mesh2motion-assets-cc0",
       "name": "Mesh2Motion - CC0 Models, Rigs & Animations (incl. Pistol/Rifle/Zombie)",
       "category": "04_WEAPONS_AND_RIGS",
@@ -249,6 +225,11 @@
   ],
   "manual_only": [
     {
+      "name": "Indie Forge Studio - City Car & Compact City Car (CC0 GLB)",
+      "url": "https://indieforgestudio.com/3d-assets/vehicles/",
+      "reason": "Behind Cloudflare challenge and city-car-8e45 URL redirected to /3d-assets/vehicles/."
+    },
+    {
       "name": "Low Poly Cars (10 animated vehicles) - Titanium Games",
       "url": "https://bptpolat.itch.io/low-poly-cars",
       "reason": "Currently unavailable on itch.io."
@@ -264,7 +245,7 @@
       "reason": "Interactive browser exporter (35 CC0 clips are auto-downloaded from GitHub Releases)."
     },
     {
-      "name": "Rokoko Free Mocap Collections",
+      "name": "Rokoko Free Mocap Collections (263-clip Ultimate Pack + themed packs)",
       "url": "https://www.rokoko.com/resources",
       "reason": "Gated behind email/account forms."
     },
@@ -276,7 +257,7 @@
     {
       "name": "Fab / Unreal Marketplace (Voxel Cars, MC Village Life, Free NPC Idle Pack, UE Game Animation Sample)",
       "url": "https://www.fab.com/",
-      "reason": "Requires Epic Games account login (Voxel Cars listing: https://www.fab.com/listings/7a796137-9456-4c55-a46f-817d63ff6f89)."
+      "reason": "Requires Epic Games account login (see docs/MEGASCANS_AND_MANUAL_CHECKLIST.md for claim + epic-fab CLI workflow)."
     },
     {
       "name": "SFU Motion Capture Database",
